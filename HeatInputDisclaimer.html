@@ -1,35 +1,80 @@
-# Disclaimer / Ansvarsfraskrivelse
+<!DOCTYPE html>
+<html lang="en" data-sprak="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heat Input | Disclaimer</title>
+    <meta name="description" content="Disclaimer for the Heat Input app.">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/png" href="bilder/v21/favicon.png">
+    <link rel="apple-touch-icon" href="bilder/v21/apple-touch-icon.png">
+    <link rel="stylesheet" href="dokument.css">
 
-## 🇬🇧 English
+    <script>
+        // Samme språkvalg som appsiden: lagret valg, ellers nettleserens språk
+        (function () {
+            var lagret = null;
+            try { lagret = localStorage.getItem('sprak'); } catch (e) {}
+            var sprak = lagret || (/^(nb|nn|no)\b/i.test(navigator.language || '') ? 'no' : 'en');
+            document.documentElement.setAttribute('data-sprak', sprak);
+            document.documentElement.setAttribute('lang', sprak === 'no' ? 'nb' : 'en');
+        })();
+    </script>
+</head>
+<body class="crt">
+    <div class="container">
+        <nav class="top-nav">
+            <a href="heat-input.html" class="btn"><span class="en">[ BACK ]</span><span class="no">[ TILBAKE ]</span></a>
+            <div class="sprakvalg" role="group" aria-label="Language / Språk">
+                <button type="button" data-velg="no" aria-pressed="false">NO</button>
+                <button type="button" data-velg="en" aria-pressed="false">EN</button>
+            </div>
+        </nav>
 
-### General Use and Purpose
-This application ("the App") is solely intended as a guiding and assisting tool for calculating heat input and related welding parameters. The App is not intended to replace professional judgment, approved Welding Procedure Specifications (WPS), or applicable industry standards and regulations.
+        <article class="en" lang="en">
+            <h1>&gt; Disclaimer_</h1>
 
-### No Guarantee of Accuracy
-The calculations and data within the App are provided "as-is". While we make every effort to ensure the formulas and logic are correct, we make no warranties, either expressed or implied, regarding the accuracy, completeness, or reliability of the generated results.
+            <h2>General Use and Purpose</h2>
+            <p>This application ("the App") is solely intended as a guiding and assisting tool for calculating heat input and related welding parameters. The App is not intended to replace professional judgment, approved Welding Procedure Specifications (WPS), or applicable industry standards and regulations.</p>
 
-### User Responsibility
-It is the user's sole responsibility to verify all calculations and parameters before applying them in practical welding work, manufacturing, or construction. The user must always ensure that work is performed in accordance with official standards (such as ISO, ASME, etc.) and approved procedures.
+            <h2>No Guarantee of Accuracy</h2>
+            <p>The calculations and data within the App are provided "as-is". While we make every effort to ensure the formulas and logic are correct, we make no warranties, either expressed or implied, regarding the accuracy, completeness, or reliability of the generated results.</p>
 
-### Limitation of Liability
-The developer of this App assumes no liability for any direct, indirect, incidental, punitive, or consequential damages or losses arising from the use of, or inability to use, the App. This includes, but is not limited to, structural failures, property damage, personal injury, loss of profits, or business interruption resulting from decisions made based on the App's results.
+            <h2>User Responsibility</h2>
+            <p>It is the user's sole responsibility to verify all calculations and parameters before applying them in practical welding work, manufacturing, or construction. The user must always ensure that work is performed in accordance with official standards (such as ISO, ASME, etc.) and approved procedures.</p>
 
-By using this application, you acknowledge that you have read, understood, and agreed to these terms.
+            <h2>Limitation of Liability</h2>
+            <p>The developer of this App assumes no liability for any direct, indirect, incidental, punitive, or consequential damages or losses arising from the use of, or inability to use, the App. This includes, but is not limited to, structural failures, property damage, personal injury, loss of profits, or business interruption resulting from decisions made based on the App's results.</p>
 
----
+            <p class="bekreftelse">By using this application, you acknowledge that you have read, understood, and agreed to these terms.</p>
+        </article>
 
-## 🇳🇴 Norsk
+        <article class="no" lang="nb">
+            <h1>&gt; Ansvarsfraskrivelse_</h1>
 
-### Generell bruk og formål
-Denne applikasjonen ("Appen") er utelukkende ment som et veiledende og assisterende verktøy for beregning av varmetilførsel (heat input) og relaterte sveiseparametere. Appen er ikke ment å erstatte profesjonelle vurderinger, godkjente sveiseprosedyrer (WPS - Welding Procedure Specification) eller gjeldende bransjestandarder og regelverk.
+            <h2>Generell bruk og formål</h2>
+            <p>Denne applikasjonen ("Appen") er utelukkende ment som et veiledende og assisterende verktøy for beregning av varmetilførsel (heat input) og relaterte sveiseparametere. Appen er ikke ment å erstatte profesjonelle vurderinger, godkjente sveiseprosedyrer (WPS, Welding Procedure Specification) eller gjeldende bransjestandarder og regelverk.</p>
 
-### Ingen garanti for nøyaktighet
-Beregningene og dataene i Appen leveres "som de er" (as-is). Selv om vi gjør vårt beste for å sikre at formlene og logikken er korrekte, gir vi ingen garantier, verken uttrykte eller underforståtte, for nøyaktigheten, fullstendigheten eller påliteligheten av resultatene som genereres.
+            <h2>Ingen garanti for nøyaktighet</h2>
+            <p>Beregningene og dataene i Appen leveres "som de er" (as-is). Selv om vi gjør vårt beste for å sikre at formlene og logikken er korrekte, gir vi ingen garantier, verken uttrykte eller underforståtte, for nøyaktigheten, fullstendigheten eller påliteligheten av resultatene som genereres.</p>
 
-### Brukerens ansvar
-Det er brukerens fulle og fulle ansvar å verifisere alle beregninger og parametere før de anvendes i praktisk sveisearbeid, produksjon eller konstruksjon. Brukeren må alltid sørge for at arbeidet utføres i henhold til offisielle standarder (som ISO, ASME, etc.) og godkjente prosedyrer.
+            <h2>Brukerens ansvar</h2>
+            <p>Det er brukerens fulle ansvar å verifisere alle beregninger og parametere før de anvendes i praktisk sveisearbeid, produksjon eller konstruksjon. Brukeren må alltid sørge for at arbeidet utføres i henhold til offisielle standarder (som ISO, ASME, etc.) og godkjente prosedyrer.</p>
 
-### Ansvarsbegrensning
-Utvikleren av denne appen påtar seg intet ansvar for direkte, indirekte, tilfeldige eller strafferettslige skader, konsekvensskader eller tap som følge av bruken av, eller manglende evne til å bruke, Appen. Dette inkluderer, men er ikke begrenset til, strukturelle feil, materielle skader, personskader, tap av fortjeneste eller driftsstans som måtte oppstå som følge av beslutninger tatt basert på Appens resultater.
+            <h2>Ansvarsbegrensning</h2>
+            <p>Utvikleren av denne appen påtar seg intet ansvar for direkte, indirekte, tilfeldige eller strafferettslige skader, konsekvensskader eller tap som følge av bruken av, eller manglende evne til å bruke, Appen. Dette inkluderer, men er ikke begrenset til, strukturelle feil, materielle skader, personskader, tap av fortjeneste eller driftsstans som måtte oppstå som følge av beslutninger tatt basert på Appens resultater.</p>
 
-Ved å bruke denne applikasjonen bekrefter du at du har lest, forstått og akseptert disse vilkårene.
+            <p class="bekreftelse">Ved å bruke denne applikasjonen bekrefter du at du har lest, forstått og akseptert disse vilkårene.</p>
+        </article>
+
+        <footer>
+            <p>
+                <a href="privacy.html"><span class="en">Privacy policy</span><span class="no">Personvernerklæring</span></a>
+            </p>
+            <p>Heat Input | © 2026 Frode Halrynjo</p>
+        </footer>
+    </div>
+
+    <script src="sprak.js"></script>
+</body>
+</html>
