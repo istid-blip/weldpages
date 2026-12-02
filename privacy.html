@@ -5,14 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Heat Input | Privacy Policy</title>
     <meta name="description" content="Privacy policy for the Heat Input app. The app works offline and does not collect or transmit personal data.">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#f4f2ec">
     <link rel="icon" type="image/png" href="bilder/v21/favicon.png">
     <link rel="apple-touch-icon" href="bilder/v21/apple-touch-icon.png">
     <link rel="stylesheet" href="dokument.css">
 
     <script>
-        // Samme språkvalg som appsiden: lagret valg, ellers nettleserens språk
+        // Samme språkvalg og tema som appsiden: lagret valg, ellers nettleserens språk og lyst tema
         (function () {
+            try { if (localStorage.getItem('tema') === 'mork') document.documentElement.setAttribute('data-tema', 'mork'); } catch (e) {}
             var lagret = null;
             try { lagret = localStorage.getItem('sprak'); } catch (e) {}
             var sprak = lagret || (/^(nb|nn|no)\b/i.test(navigator.language || '') ? 'no' : 'en');
@@ -21,10 +22,10 @@
         })();
     </script>
 </head>
-<body class="crt">
+<body>
     <div class="container">
         <nav class="top-nav">
-            <a href="heat-input.html" class="btn"><span class="en">[ BACK ]</span><span class="no">[ TILBAKE ]</span></a>
+            <a href="heat-input.html" class="btn"><span aria-hidden="true">←</span><span class="en">Back</span><span class="no">Tilbake</span></a>
             <div class="sprakvalg" role="group" aria-label="Language / Språk">
                 <button type="button" data-velg="no" aria-pressed="false">NO</button>
                 <button type="button" data-velg="en" aria-pressed="false">EN</button>
@@ -32,7 +33,7 @@
         </nav>
 
         <article class="en" lang="en">
-            <h1>&gt; Privacy Policy_</h1>
+            <h1>Privacy Policy</h1>
             <p class="dato">Heat Input (Varmetilførsel) for iOS and Android<br>Last updated: October 19, 2026</p>
 
             <p>This privacy policy applies to the app Heat Input (Varmetilførsel), "the App", developed by Frode Halrynjo. The App works offline. It does not collect, store or transmit personal data to the developer or to any third party.</p>
@@ -73,7 +74,7 @@
         </article>
 
         <article class="no" lang="nb">
-            <h1>&gt; Personvernerklæring_</h1>
+            <h1>Personvernerklæring</h1>
             <p class="dato">Varmetilførsel (Heat Input) for iOS og Android<br>Sist oppdatert: 19. oktober 2026</p>
 
             <p>Denne personvernerklæringen gjelder appen Varmetilførsel (Heat Input), "Appen", utviklet av Frode Halrynjo. Appen fungerer uten nett. Den samler ikke inn, lagrer eller sender personopplysninger til utvikleren eller til noen tredjepart.</p>
