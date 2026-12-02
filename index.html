@@ -10,8 +10,8 @@
   <meta property="og:url" content="https://istid-blip.github.io/weldpages/">
   <link rel="canonical" href="https://istid-blip.github.io/weldpages/">
   <meta name="description" content="Heat Input, Schaeffler and WeldATLAS: apps for calculating, documenting and looking things up in welding. All of them work offline." data-no-content="Varmetilførsel, Schaeffler og WeldATLAS: apper for å regne, dokumentere og slå opp i sveising. Alle virker uten nett.">
-  <!-- Mørkt tema settes før siden tegnes, så den ikke blinker. -->
-  <script>try{if(localStorage.getItem("tema")==="mork")document.documentElement.dataset.tema="mork"}catch(e){}</script>
+  <!-- Temaet følger telefonen eller maskinen til du velger selv. Det settes før siden tegnes, så den ikke blinker. -->
+  <script>(function(){var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(t==="mork"||(t!=="lys"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.tema="mork"})()</script>
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
   <title data-no="Verktøy for sveising — alle appene">Tools for welding — all the apps</title>
@@ -72,7 +72,7 @@
           <p class="app-desc" data-no="Begreper, formler, standarder og kalkulatorer for sveising, samlet i én app som virker uten nett.">Welding terms, formulas, standards and calculators in one app that works offline.</p>
           <p class="more" aria-hidden="true"><span data-no="Les mer">Read more</span><span class="arrow">→</span></p>
         </div>
-        <div class="app-visual" aria-hidden="true"><div class="phone is-empty"><div><span data-no="Skjermbilder kommer">Screenshots to come</span></div></div></div>
+        <div class="app-visual"><div class="phone"><img src="bilder/weldatlas/en/sok.jpg" data-shot="bilder/weldatlas/{lang}/sok.jpg" width="600" height="1300" loading="lazy" decoding="async" alt="The WeldATLAS app: a search for ASME IX finds the card ASME BPVC Section IX." data-no-alt="WeldATLAS-appen: et søk etter ASME IX finner kortet ASME BPVC Section IX."></div></div>
       </article>
     </div>
 

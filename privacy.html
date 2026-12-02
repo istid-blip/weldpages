@@ -11,9 +11,13 @@
     <link rel="stylesheet" href="dokument.css">
 
     <script>
-        // Samme språkvalg og tema som appsiden: lagret valg, ellers nettleserens språk og lyst tema
+        // Samme språkvalg og tema som appsiden: lagret valg, ellers nettleserens språk og systemets tema
         (function () {
-            try { if (localStorage.getItem('tema') === 'mork') document.documentElement.setAttribute('data-tema', 'mork'); } catch (e) {}
+            var tema = null;
+            try { tema = localStorage.getItem('tema'); } catch (e) {}
+            if (tema === 'mork' || (tema !== 'lys' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-tema', 'mork');
+            }
             var lagret = null;
             try { lagret = localStorage.getItem('sprak'); } catch (e) {}
             var sprak = lagret || (/^(nb|nn|no)\b/i.test(navigator.language || '') ? 'no' : 'en');

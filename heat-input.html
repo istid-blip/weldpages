@@ -15,8 +15,8 @@
   <meta name="description" content="Heat input per ISO 17671 or arc energy per ISO/TR 18491, with pass log, photos and CSV export. For iPhone and Android." data-no-content="Varmetilførsel etter ISO 17671 eller bueenergi etter ISO/TR 18491, med logg over strengene, bilder og CSV-eksport. For iPhone og Android.">
   <link rel="icon" type="image/png" href="bilder/v21/favicon.png">
   <link rel="apple-touch-icon" href="bilder/v21/apple-touch-icon.png">
-  <!-- Mørkt tema settes før siden tegnes, så den ikke blinker. -->
-  <script>try{if(localStorage.getItem("tema")==="mork")document.documentElement.dataset.tema="mork"}catch(e){}</script>
+  <!-- Temaet følger telefonen eller maskinen til du velger selv. Det settes før siden tegnes, så den ikke blinker. -->
+  <script>(function(){var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(t==="mork"||(t!=="lys"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.tema="mork"})()</script>
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
   <title data-no="Varmetilførsel — hver streng under kontroll">Heat Input — every pass under control</title>

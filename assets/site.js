@@ -4,7 +4,8 @@
   // Språk: engelsk står i HTML. Norsk står i data-no (tekst) og i data-no-aria, data-no-alt og data-no-content (attributter).
   // Bilder med data-shot har {lang} i adressen og byttes til riktig språk.
   // Valget: adressen (#norsk eller #english), ellers det sist valgte på nettstedet, ellers nettleserens språk.
-  // Tema: lyst er standard. Mørkt lagres som "mork" og settes i <head> før siden tegnes, så den ikke blinker.
+  // Tema: siden følger telefonen eller maskinen (lyst eller mørkt). Et eget valg lagres som "lys" eller "mork"
+  // og gjelder til det er likt systemets igjen. Temaet settes i <head> før siden tegnes, så den ikke blinker.
   const root = document.documentElement;
   const texts = [...document.querySelectorAll("[data-no]")].map((node) => ({
     node, en: node.textContent, no: node.dataset.no,
@@ -18,6 +19,7 @@
   const languageButtons = [...document.querySelectorAll("[data-language]")];
   const themeButton = document.querySelector("[data-theme-toggle]");
   const themeColor = document.querySelector('meta[name="theme-color"]');
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
   function read(key) {
     try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -25,6 +27,15 @@
 
   function save(key, value) {
     try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function forget(key) {
+    try { localStorage.removeItem(key); } catch (e) {}
+  }
+
+  function chosenTheme() {
+    const theme = read("tema");
+    return theme === "mork" || theme === "lys" ? theme : null;
   }
 
   function languageFromAddress() {
@@ -62,14 +73,20 @@
   if (themeButton) {
     themeButton.addEventListener("click", () => {
       const dark = root.dataset.tema !== "mork";
-      save("tema", dark ? "mork" : "lys");
+      // Et valg som er likt systemets, lagres ikke. Da følger siden systemet videre.
+      if (dark === systemDark.matches) forget("tema");
+      else save("tema", dark ? "mork" : "lys");
       renderTheme(dark);
     });
   }
+  systemDark.addEventListener("change", () => {
+    if (!chosenTheme()) renderTheme(systemDark.matches);
+  });
 
   const saved = read("sprak");
   renderLanguage(languageFromAddress() || (saved === "no" || saved === "en" ? saved : null)
     || (/^(nb|nn|no)\b/i.test(navigator.language || "") ? "no" : "en"));
-  renderTheme(read("tema") === "mork");
+  const theme = chosenTheme();
+  renderTheme(theme ? theme === "mork" : systemDark.matches);
   document.querySelector(".controls").hidden = false;
 })();
