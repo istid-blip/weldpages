@@ -342,3 +342,9 @@ h3 { font-size: 15px; line-height: 1.5; font-weight: 500; }
   :root { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Lenke tilbake til forsiden, først i menyen */
+.primary-nav a.nav-back { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 5px; color: var(--text); }
+.primary-nav a.nav-back > span:first-child { color: var(--green); }
+.primary-nav a.nav-back:hover { border-color: #607665; background: var(--surface); color: var(--text); }
+@media (max-width: 650px) { .primary-nav a.nav-back { min-height: 30px; padding: 4px 10px; gap: 6px; } }

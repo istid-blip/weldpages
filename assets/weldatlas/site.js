@@ -1,8 +1,7 @@
 (() => {
   "use strict";
 
-  // Samme språkbytte som på Schaeffler-siden (assets/schaeffler/site.js): engelsk står i HTML,
-  // norsk i data-no. Adressen #norsk eller #english velger språket, ellers nettleserens språk.
+  // Samme språkbytte som på Schaeffler-siden (assets/schaeffler/site.js): engelsk står i HTML, norsk i data-no.
   const copy = [...document.querySelectorAll("[data-no]")].map((node) => ({
     node, en: node.textContent, no: node.dataset.no,
   }));
@@ -11,11 +10,18 @@
   }));
   const sections = new Set(["top", "features", "offline", "download", "support"]);
   const languageLinks = [...document.querySelectorAll("[data-language]")];
-  let language = /^(nb|nn|no)\b/i.test(navigator.language || "") ? "no" : "en";
+  // Språket: adressen (#norsk eller #english), ellers det sist valgte på nettstedet, ellers nettleserens språk.
+  let language = (() => {
+    let saved = null;
+    try { saved = localStorage.getItem("sprak"); } catch (e) {}
+    if (saved === "no" || saved === "en") return saved;
+    return /^(nb|nn|no)\b/i.test(navigator.language || "") ? "no" : "en";
+  })();
   let lastSection = null;
 
   function renderLanguage(nextLanguage, section) {
     language = nextLanguage;
+    try { localStorage.setItem("sprak", language); } catch (e) {}
     document.documentElement.lang = language === "no" ? "nb" : "en";
     copy.forEach(({ node, en, no }) => { node.textContent = language === "no" ? no : en; });
     attributes.forEach(({ node, name, en, no }) => {

@@ -1,296 +1,65 @@
-<!DOCTYPE html>
-<html lang="no">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>App Portal | Sveiseteknisk Presisjon</title>
-    <style>
-        /* Importerer lokal Geist Mono fra prosjektmappen */
-        @font-face {
-            font-family: 'Geist';
-            src: local('Geist Medium'), local('Geist Medium'),
-                 url('Geist-Medium.woff2') format('woff2');
-            font-weight: 600;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'Geist';
-            src: local('Geist Bold'), local('Geist Bold'),
-                 url('Geist-Bold.woff2') format('woff2');
-            font-weight: 700;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'Geist Mono';
-            src: local('Geist Mono Regular'), local('Geist Mono'),
-                 url('GeistMono-Regular.woff2') format('woff2');
-            font-weight: 400;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'Geist Mono';
-            src: local('Geist Mono Medium'), local('Geist Mono'),
-                 url('GeistMono-Medium.woff2') format('woff2');
-            font-weight: 500;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        :root {
-            --bg-color: #000000;
-            --main-color: #33FF4D; /* Retro Terminal Grønn */
-            --dim-color: #004400;
-            --font-stack: 'Geist Mono';
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--main-color);
-            font-family: var(--font-stack);
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        /* CRT / Scanline Effekt */
-        .crt::before {
-            content: " ";
-            display: block;
-            position: fixed;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            right: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-            z-index: 2;
-            background-size: 100% 2px, 3px 100%;
-            pointer-events: none;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 60px 20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Overskrifter og Tekst */
-        h1, h2, h3 {
-            text-transform: uppercase;
-            letter-spacing: -1px;
-            text-shadow: 0 0 1px var(--main-color);
-        }
-        
-        p {
-            line-height: 1.6;
-            font-size: 1.1em;
-        }
-
-        .header-section {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        /* Den blinkende markøren for overskriften */
-        .cursor {
-            display: inline-block;
-            width: 8px;
-            height: 0.35em;
-            background-color: var(--main-color);
-            vertical-align: baseline;
-            animation: none;
-            margin-left: -10px;
-        }
-
-        /* Layout for app-valg */
-        .app-grid {
-            display: flex;
-            gap: 40px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        /* Retro App-kort */
-        .app-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            color: var(--main-color);
-            border: 2px solid var(--dim-color);
-            padding: 40px;
-            border-radius: 8px;
-            width: 220px;
-            transition: all 0.2s ease-in-out;
-            box-shadow: 0 0 5px var(--dim-color);
-            background: transparent;
-        }
-
-        .app-card:hover {
-            border-color: var(--main-color);
-        }
-
-        /* Logo CSS (Tilpasset for både Q og S) */
-        .app-logo {
-            --logo-size: 120px; 
-            width: var(--logo-size);
-            height: var(--logo-size);
-            background-color: #000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 20px;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .logo-row {
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            transform: translateY(calc(var(--logo-size) * -0.015)); 
-            position: relative;
-        }
-
-        .logo-letter {
-            color: var(--main-color);
-            font-family: 'Geist', sans-serif;
-            font-size: calc(var(--logo-size) * 0.85); 
-            font-weight: 700;
-            line-height: 0.75;
-            text-shadow: 0 0 calc(var(--logo-size) * 0.08) rgba(51, 255, 77, 0.8);
-            margin-bottom: calc(var(--logo-size) * -0.05); 
-        }
-
-        .logo-cursor {
-            width: calc(var(--logo-size) * 0.10);
-            height: calc(var(--logo-size) * 0.15);
-            background-color: var(--main-color);
-            position: absolute;
-            right: calc(var(--logo-size) * -0.08);
-            bottom: calc(var(--logo-size) * -0.14);
-            box-shadow: 0 0 calc(var(--logo-size) * 0.03) rgba(51, 255, 77, 0.8),
-                        0 0 calc(var(--logo-size) * 0.06) rgba(51, 255, 77, 0.4);
-            animation: none;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-
-        .app-card:hover .logo-cursor {
-            animation: cursorBlink 1s step-end infinite;
-            opacity: 1;
-        }
-
-        @keyframes cursorBlink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-        
-        .btn {
-            display: inline-block;
-            background: transparent;
-            color: var(--main-color);
-            border: 2px solid var(--main-color);
-            padding: 10px 20px;
-            font-family: var(--font-stack);
-            font-size: 0.9em;
-            font-weight: bold;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.2s ease-in-out;
-            box-shadow: 0 0 5px var(--dim-color);
-            margin-top: 20px;
-        }
-
-        .btn:hover {
-            color: var(--main-color);
-            box-shadow: 0 0 5px var(--dim-color);
-        }
-
-        footer {
-            text-align: center;
-            border-top: 1px dashed var(--dim-color);
-            padding-top: 30px;
-            margin-top: 80px;
-            font-size: 0.9em;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c0a">
+  <meta name="description" content="Heat Input, Schaeffler and WeldATLAS: apps for calculating, documenting and looking things up in welding. All of them work offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tools for welding — all the apps">
+  <meta property="og:description" content="Heat Input, Schaeffler and WeldATLAS: apps for calculating, documenting and looking things up in welding. All of them work offline.">
+  <meta property="og:url" content="https://istid-blip.github.io/weldpages/">
+  <link rel="canonical" href="https://istid-blip.github.io/weldpages/">
+  <link rel="stylesheet" href="assets/portal/site.css">
+  <script src="assets/portal/site.js" defer></script>
+  <title>Tools for welding — all the apps</title>
 </head>
-<body class="crt">
-    <div class="container">
-        
-        <header class="header-section">
-            <h1 id="main-title">
-                <span id="type-text"></span>
-                <span class="cursor"></span>
-            </h1>
-            <p>Select application to proceed_</p>
-        </header>
+<body>
+  <a class="skip-link" href="#main" data-no="Hopp til innholdet">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span><span data-no="Sveiseapper">Welding apps</span><span class="brand-dot">.</span></span></a>
+      <nav class="primary-nav" aria-label="The apps" data-no-aria="Appene"><a href="heat-input.html" data-no="Varmetilførsel">Heat Input</a><a href="schaeffler.html">Schaeffler</a><a href="weldatlas.html">WeldATLAS</a></nav>
+      <div class="language-switch" aria-label="Language" data-no-aria="Språk" hidden><a href="#english" lang="en" hreflang="en" data-language="en" aria-label="English" aria-current="true">EN</a><span aria-hidden="true">/</span><a href="#norsk" lang="nb" hreflang="nb" data-language="no" aria-label="Norsk">NO</a></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="intro wrap" aria-labelledby="intro-title">
+      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span data-no="APPER FOR SVEISING">APPS FOR WELDING</span></p>
+      <h1 id="intro-title"><span data-no="Verktøy for">Tools for</span><br><span class="text-green" data-no="sveising.">welding.</span></h1>
+      <p class="intro-lead" data-no="Regn, dokumenter og slå opp. Alle appene virker uten nett.">Calculate, document and look things up. Every app works offline.</p>
+      <p class="intro-description" data-no="Velg en app for å lese mer, se skjermbilder og laste den ned når den er tilgjengelig.">Choose an app to read more, see screenshots and download it when it is available.</p>
+    </section>
 
-        <div class="app-grid">
-            <!-- Heat Input App -->
-            <a href="heat-input.html" class="app-card">
-                <div class="app-logo">
-                    <div class="logo-row">
-                        <div class="logo-letter">Q</div>
-                        <div class="logo-cursor"></div>
-                    </div>
-                </div>
-                <h2>Heat Input</h2>
-            </a>
-
-            <!-- Schaeffler App -->
-            <a href="schaeffler.html" class="app-card">
-                <div class="app-logo">
-                    <div class="logo-row">
-                        <div class="logo-letter">S</div>
-                        <div class="logo-cursor"></div>
-                    </div>
-                </div>
-                <h2>Schaeffler</h2>
-            </a>
-
-            <!-- WeldATLAS App -->
-            <a href="weldatlas.html" class="app-card">
-                <div class="app-logo">
-                    <div class="logo-row">
-                        <div class="logo-letter">A</div>
-                        <div class="logo-cursor"></div>
-                    </div>
-                </div>
-                <h2 style="text-transform: none;">WeldATLAS</h2>
-            </a>
-        </div>
-
-        <footer>
-            <p>App Portal | © 2026 Frode Halrynjo</p>
-        </footer>
+    <div class="apps wrap">
+      <a class="app-card" href="heat-input.html">
+        <div class="app-top"><img src="bilder/v21/apple-touch-icon.png" width="56" height="56" alt=""><span class="badge is-live" data-no="Tilgjengelig">Available</span></div>
+        <p class="app-kind" data-no="VARMETILFØRSEL OG BUEENERGI / V2.1">HEAT INPUT AND ARC ENERGY / V2.1</p>
+        <h2 data-no="Varmetilførsel">Heat Input</h2>
+        <p class="app-desc" data-no="Varmetilførsel etter ISO 17671 eller bueenergi etter ISO/TR 18491, med logg over strengene, bilder og CSV-eksport.">Heat input per ISO 17671 or arc energy per ISO/TR 18491, with pass log, photos and CSV export.</p>
+        <span class="app-more"><span data-no="App Store og Google Play">App Store and Google Play</span><span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="app-card" href="schaeffler.html">
+        <div class="app-top"><img src="assets/schaeffler/icon.png" width="56" height="56" alt=""><span class="badge" data-no="Kommer snart">Coming soon</span></div>
+        <p class="app-kind" data-no="SVEISEMETALL / V1.2.0">WELD METAL / V1.2.0</p>
+        <h2>Schaeffler</h2>
+        <p class="app-desc" data-no="Utforsk sveisemetall, tilsett og oppblanding i Schaeffler-diagrammet. Med historikk og PDF-rapporter.">Explore weld metal, filler metals and dilution in the Schaeffler diagram. With history and PDF reports.</p>
+        <span class="app-more"><span data-no="Les mer">Read more</span><span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="app-card" href="weldatlas.html">
+        <div class="app-top"><img src="assets/weldatlas/icon.png" width="56" height="56" alt=""><span class="badge" data-no="Kommer snart">Coming soon</span></div>
+        <p class="app-kind" data-no="OPPSLAGSVERK">WELDING REFERENCE</p>
+        <h2>WeldATLAS</h2>
+        <p class="app-desc" data-no="Begreper, formler, standarder og kalkulatorer for sveising, samlet i én app som virker uten nett.">Welding terms, formulas, standards and calculators in one app that works offline.</p>
+        <span class="app-more"><span data-no="Les mer">Read more</span><span aria-hidden="true">↗</span></span>
+      </a>
     </div>
 
-    <script>
-        // Skrivemaskin-effekt for portalen
-        const textElement = document.getElementById('type-text');
-        const textToType = "> APP PORTAL";
-        let i = 0;
-        
-        function typeWriter() {
-            if (i < textToType.length) {
-                textElement.textContent = textToType.substring(0, i + 1);
-                i++;
-                setTimeout(typeWriter, 100); 
-            }
-        }
-        
-        window.onload = typeWriter;
-    </script>
+    <section class="contact" aria-labelledby="contact-title"><div class="wrap contact-inner">
+      <div><p class="eyebrow" data-no="SPØRSMÅL OG ØNSKER">QUESTIONS AND IDEAS</p><h2 id="contact-title" data-no="Ta gjerne kontakt.">Get in touch.</h2></div>
+      <a class="contact-email" href="mailto:frodehs@gmail.com">frodehs@gmail.com<span aria-hidden="true">↗</span></a>
+    </div></section>
+  </main>
+  <footer class="site-footer wrap"><a class="brand footer-brand" href="index.html"><span data-no="Sveiseapper">Welding apps</span><span class="brand-dot">.</span></a><p data-no="© 2026 Frode Halrynjo">© 2026 Frode Halrynjo</p><nav aria-label="The apps" data-no-aria="Appene"><a href="heat-input.html" data-no="Varmetilførsel">Heat Input</a><a href="schaeffler.html">Schaeffler</a><a href="weldatlas.html">WeldATLAS</a></nav></footer>
 </body>
 </html>

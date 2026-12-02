@@ -1,523 +1,94 @@
-<!DOCTYPE html>
-<html lang="en" data-sprak="en">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heat Input | Heat input and arc energy for welding</title>
-    <meta name="description" content="Heat Input is the tool for work that demands control and documentation. Heat input per ISO 17671 or arc energy per ISO/TR 18491, with pass log, photos and CSV export. For iPhone and Android.">
-    <meta name="theme-color" content="#000000">
-
-    <!-- Forhåndsvisning når siden deles (Messenger, Teams, LinkedIn osv.) -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Heat Input">
-    <meta property="og:description" content="The tool for work that demands control and documentation. Heat input, arc energy, pass log and photos with weld data.">
-    <meta property="og:image" content="https://istid-blip.github.io/weldpages/bilder/v21/del-en.jpg">
-    <meta property="og:url" content="https://istid-blip.github.io/weldpages/heat-input.html">
-    <meta name="twitter:card" content="summary_large_image">
-
-    <link rel="icon" type="image/png" href="bilder/v21/favicon.png">
-    <link rel="apple-touch-icon" href="bilder/v21/apple-touch-icon.png">
-
-    <script>
-        // Velg språk før siden tegnes, så den ikke blinker på feil språk.
-        // Lagret valg vinner, ellers nettleserens språk (nb/nn/no gir norsk).
-        (function () {
-            var lagret = null;
-            try { lagret = localStorage.getItem('sprak'); } catch (e) {}
-            var sprak = lagret || (/^(nb|nn|no)\b/i.test(navigator.language || '') ? 'no' : 'en');
-            document.documentElement.setAttribute('data-sprak', sprak);
-            document.documentElement.setAttribute('lang', sprak === 'no' ? 'nb' : 'en');
-        })();
-    </script>
-
-    <style>
-        @font-face {
-            font-family: 'Geist';
-            src: url('Geist-Bold.woff2') format('woff2');
-            font-weight: 700;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'Geist Mono';
-            src: url('GeistMono-Regular.woff2') format('woff2');
-            font-weight: 400;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'Geist Mono';
-            src: url('GeistMono-Medium.woff2') format('woff2');
-            font-weight: 500;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'Geist Mono';
-            src: url('GeistMono-Bold.woff2') format('woff2');
-            font-weight: 700;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        :root {
-            --bg-color: #000000;
-            --main-color: #33FF4D; /* Retro Terminal Grønn, som i appen */
-            --soft-color: #29CC3E;
-            --dim-color: #004400;
-            --font-stack: 'Geist Mono', ui-monospace, monospace;
-        }
-
-        /* Språk: bare det valgte språket vises */
-        [data-sprak="no"] .en,
-        [data-sprak="en"] .no {
-            display: none !important;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--main-color);
-            font-family: var(--font-stack);
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-        }
-
-        /* CRT / Scanline Effekt */
-        .crt::before {
-            content: " ";
-            display: block;
-            position: fixed;
-            inset: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-            z-index: 2;
-            background-size: 100% 2px, 3px 100%;
-            pointer-events: none;
-        }
-
-        .container {
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 40px 20px 60px;
-            position: relative;
-            z-index: 1;
-        }
-
-        a {
-            color: var(--main-color);
-        }
-
-        /* --- HEAT INPUT LOGO (oversatt fra Kotlin Compose) --- */
-        .heat-input-logo {
-            --logo-size: 140px;
-            width: var(--logo-size);
-            height: var(--logo-size);
-            background-color: #000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 30px;
-            position: relative;
-        }
-
-        .logo-row {
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            transform: translateY(calc(var(--logo-size) * -0.015));
-            position: relative;
-        }
-
-        .logo-q {
-            color: var(--main-color);
-            font-family: 'Geist', sans-serif;
-            font-size: calc(var(--logo-size) * 0.85);
-            font-weight: 700;
-            line-height: 0.75;
-            text-shadow: 0 0 calc(var(--logo-size) * 0.08) rgba(51, 255, 77, 0.8);
-            margin-bottom: calc(var(--logo-size) * -0.05);
-        }
-
-        .logo-cursor {
-            width: calc(var(--logo-size) * 0.10);
-            height: calc(var(--logo-size) * 0.15);
-            background-color: var(--main-color);
-            position: absolute;
-            right: calc(var(--logo-size) * -0.08);
-            bottom: calc(var(--logo-size) * -0.14);
-            box-shadow: 0 0 calc(var(--logo-size) * 0.03) rgba(51, 255, 77, 0.8),
-                        0 0 calc(var(--logo-size) * 0.06) rgba(51, 255, 77, 0.4);
-            animation: blink 1s step-end infinite;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        /* Typografi */
-        h1, h2, h3 {
-            text-transform: uppercase;
-            letter-spacing: -1px;
-            text-shadow: 0 0 1px var(--main-color);
-        }
-
-        h1 {
-            font-size: clamp(2em, 7vw, 3.2em);
-            margin: 0 0 10px;
-            white-space: nowrap;
-        }
-
-        /* Skriveeffekt på overskriften, gjort med CSS slik at teksten alltid finnes i HTML */
-        .type {
-            --tegn: 12; /* "> HEAT INPUT" */
-            display: inline-block;
-            overflow: hidden;
-            vertical-align: bottom;
-            width: calc(var(--tegn) * 1ch);
-            animation: skriv 1s steps(var(--tegn)) both;
-        }
-
-        [data-sprak="no"] .type {
-            --tegn: 16; /* "> VARMETILFØRSEL" */
-        }
-
-        @keyframes skriv {
-            from { width: 0; }
-            to { width: calc(var(--tegn) * 1ch); }
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 0.45em;
-            height: 0.8em;
-            background-color: var(--main-color);
-            vertical-align: baseline;
-            margin-left: 6px;
-            animation: blink 1s step-end infinite;
-        }
-
-        .versjon {
-            font-size: 0.4em;
-            color: var(--soft-color);
-            letter-spacing: 0;
-            vertical-align: super;
-            margin-left: 8px;
-        }
-
-        .tagline {
-            font-size: 1.3em;
-            line-height: 1.5;
-            max-width: 34ch;
-        }
-
-        p, li {
-            line-height: 1.6;
-            font-size: 1.05em;
-        }
-
-        .dempet {
-            color: var(--soft-color);
-        }
-
-        /* Retro Knapper */
-        .btn {
-            display: inline-block;
-            background: transparent;
-            color: var(--main-color);
-            border: 2px solid var(--main-color);
-            padding: 12px 24px;
-            font-family: var(--font-stack);
-            font-size: 1em;
-            font-weight: bold;
-            text-decoration: none;
-            text-transform: uppercase;
-            margin: 15px 10px 15px 0;
-            cursor: pointer;
-            transition: all 0.2s ease-in-out;
-            box-shadow: 0 0 5px var(--dim-color);
-        }
-
-        .btn:hover,
-        .btn:focus-visible {
-            background: var(--main-color);
-            color: var(--bg-color);
-            box-shadow: 0 0 20px var(--main-color);
-            outline: none;
-        }
-
-        .top-nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 30px;
-        }
-
-        .top-nav .btn {
-            margin: 0;
-            padding: 8px 16px;
-        }
-
-        /* Språkbryter [ NO | EN ] */
-        .sprakvalg {
-            display: flex;
-            border: 2px solid var(--main-color);
-            box-shadow: 0 0 5px var(--dim-color);
-        }
-
-        .sprakvalg button {
-            background: transparent;
-            color: var(--main-color);
-            border: 0;
-            padding: 8px 14px;
-            font-family: var(--font-stack);
-            font-size: 0.95em;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .sprakvalg button[aria-pressed="true"] {
-            background: var(--main-color);
-            color: var(--bg-color);
-        }
-
-        /* Seksjoner */
-        section {
-            margin: 70px 0;
-            border-left: 2px solid var(--dim-color);
-            padding-left: 25px;
-        }
-
-        .nytt {
-            display: inline-block;
-            font-size: 0.55em;
-            letter-spacing: 0;
-            border: 1px solid var(--main-color);
-            padding: 2px 8px;
-            margin-left: 10px;
-            vertical-align: middle;
-            box-shadow: 0 0 8px var(--dim-color);
-        }
-
-        /* Funksjon med tekst og skjermbilde side om side */
-        .funksjon {
-            display: grid;
-            grid-template-columns: 1fr 280px;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .funksjon.speil {
-            grid-template-columns: 280px 1fr;
-        }
-
-        .funksjon.speil .skjerm {
-            order: -1;
-        }
-
-        .skjerm img {
-            display: block;
-            width: 100%;
-            height: auto;
-            border: 2px solid var(--main-color);
-            box-shadow: 0 0 25px rgba(51, 255, 77, 0.25);
-        }
-
-        .feature-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .feature-list li {
-            margin-bottom: 14px;
-        }
-
-        .feature-list li::before {
-            content: "> ";
-            color: var(--main-color);
-            font-weight: bold;
-            text-shadow: 0 0 5px var(--main-color);
-        }
-
-        footer {
-            text-align: center;
-            border-top: 1px dashed var(--dim-color);
-            padding-top: 30px;
-            margin-top: 80px;
-            font-size: 0.9em;
-        }
-
-        footer a {
-            margin: 0 10px;
-        }
-
-        @media (max-width: 700px) {
-            .funksjon,
-            .funksjon.speil {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .funksjon.speil .skjerm {
-                order: 0;
-            }
-
-            .skjerm {
-                max-width: 300px;
-            }
-
-            section {
-                padding-left: 16px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .type,
-            .cursor,
-            .logo-cursor {
-                animation: none;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c0a">
+  <meta name="description" content="Heat input per ISO 17671 or arc energy per ISO/TR 18491, with pass log, photos and CSV export. For iPhone and Android.">
+  <!-- Forhåndsvisning når siden deles (Messenger, Teams, LinkedIn osv.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Heat Input — every pass under control">
+  <meta property="og:description" content="Heat input per ISO 17671 or arc energy per ISO/TR 18491, with pass log, photos and CSV export. For iPhone and Android.">
+  <meta property="og:image" content="https://istid-blip.github.io/weldpages/bilder/v21/del-en.jpg">
+  <meta property="og:url" content="https://istid-blip.github.io/weldpages/heat-input.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://istid-blip.github.io/weldpages/heat-input.html">
+  <link rel="icon" type="image/png" href="bilder/v21/favicon.png">
+  <link rel="apple-touch-icon" href="bilder/v21/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/heat-input/site.css">
+  <script src="assets/heat-input/site.js" defer></script>
+  <title>Heat Input — every pass under control</title>
 </head>
-<body class="crt">
-    <div class="container">
-        <nav class="top-nav">
-            <a href="index.html" class="btn"><span class="en">[ BACK ]</span><span class="no">[ TILBAKE ]</span></a>
-            <div class="sprakvalg" role="group" aria-label="Language / Språk">
-                <button type="button" data-velg="no" aria-pressed="false">NO</button>
-                <button type="button" data-velg="en" aria-pressed="false">EN</button>
-            </div>
-        </nav>
-
-        <header>
-            <div class="heat-input-logo" aria-hidden="true">
-                <div class="logo-row">
-                    <div class="logo-q">Q</div>
-                    <div class="logo-cursor"></div>
-                </div>
-            </div>
-
-            <h1><span class="type">&gt; <span class="en">HEAT INPUT</span><span class="no">VARMETILFØRSEL</span></span><span class="cursor" aria-hidden="true"></span><span class="versjon">v2.1</span></h1>
-            <p class="tagline">
-                <span class="en">The tool for work that demands control and documentation.</span>
-                <span class="no">Verktøyet for jobben som krever kontroll og dokumentasjon.</span>
-            </p>
-
-            <div>
-                <a href="https://apple.co/4oZiqkv" class="btn">[ APP STORE ]</a>
-                <a href="https://play.google.com/store/apps/details?id=com.istidblip.heatinput" class="btn">[ GOOGLE PLAY ]</a>
-            </div>
-        </header>
-
-        <section>
-            <div class="funksjon">
-                <div>
-                    <h2><span class="en">&gt; Heat input in seconds_</span><span class="no">&gt; Varmetilførsel på sekunder_</span></h2>
-                    <p class="en">Enter voltage, current, length and time, and get heat input (kJ/mm) per ISO 17671 or arc energy per ISO/TR 18491 instantly. Travel speed is calculated automatically.</p>
-                    <p class="no">Legg inn spenning, strøm, lengde og tid, og få varmetilførsel (kJ/mm) etter ISO 17671 eller bueenergi etter ISO/TR 18491 med en gang. Sveisehastigheten regnes ut automatisk.</p>
-                    <p class="dempet en">Welding processes per ISO 4063: MMA, MIG, MAG, TIG, SAW, plasma and cored wire.</p>
-                    <p class="dempet no">Sveisemetoder etter ISO 4063: MMA, MIG, MAG, TIG, SAW, plasma og rørtråd.</p>
-                </div>
-                <div class="skjerm">
-                    <img class="en" src="bilder/v21/en/hoved.jpg" width="600" height="1304" alt="Main screen showing heat input 0.93 kJ/mm for a MAG pass" loading="lazy">
-                    <img class="no" src="bilder/v21/no/hoved.jpg" width="600" height="1304" alt="Hovedskjermen med varmetilførsel 0,93 kJ/mm for en MAG-streng" loading="lazy">
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div class="funksjon speil">
-                <div class="skjerm">
-                    <img class="en" src="bilder/v21/en/strengdata.jpg" width="600" height="1304" alt="Pass data with gas, filler, transfer mode, polarity, interpass and photos" loading="lazy">
-                    <img class="no" src="bilder/v21/no/strengdata.jpg" width="600" height="1304" alt="Strengdata med gass, tilsett, overføring, polaritet, interpass og bilder" loading="lazy">
-                </div>
-                <div>
-                    <h2><span class="en">&gt; Full data for every pass_</span><span class="no">&gt; All sveisedata per streng_</span></h2>
-                    <p class="en">Record gas, flow, filler, diameter, wire feed, transfer mode, polarity and interpass temperature. ISO 14175 gases and common fillers are included, and you can add your own.</p>
-                    <p class="no">Registrer gass, flow, tilsettmateriale, diameter, trådmating, materialovergang, polaritet og interpasstemperatur. Gasser etter ISO 14175 og vanlige tilsettmaterialer er lagt inn, og du kan legge til dine egne.</p>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div class="funksjon">
-                <div>
-                    <h2><span class="en">&gt; Photos with weld data_</span><span class="no">&gt; Bilder med sveisedata_</span><span class="nytt"><span class="en">NEW IN 2.1</span><span class="no">NYTT I 2.1</span></span></h2>
-                    <p class="en">Take photos of your passes with the camera or from your photo library. Camera photos are stamped with the weld data: pass, process, voltage, current, kJ/mm and time, so the information follows the photo wherever it goes.</p>
-                    <p class="no">Ta bilder av strengene med kameraet eller fra bildebiblioteket. Kamerabildene får sveisedataene stemplet nederst: streng, metode, spenning, strøm, kJ/mm og tid, så informasjonen følger bildet hvor det enn havner.</p>
-                    <p class="en">Swipe through every photo in a job and zoom in on details.</p>
-                    <p class="no">Bla gjennom alle bildene i jobben og zoom inn på detaljer.</p>
-                </div>
-                <div class="skjerm">
-                    <img class="en" src="bilder/v21/en/bilde.jpg" width="600" height="1304" alt="Photo of a weld pass with weld data stamped at the bottom" loading="lazy">
-                    <img class="no" src="bilder/v21/no/bilde.jpg" width="600" height="1304" alt="Bilde av en sveisestreng med sveisedata stemplet nederst" loading="lazy">
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div class="funksjon speil">
-                <div class="skjerm">
-                    <img class="en" src="bilder/v21/en/historikk.jpg" width="600" height="1304" alt="Job details with logged passes and photos" loading="lazy">
-                    <img class="no" src="bilder/v21/no/historikk.jpg" width="600" height="1304" alt="Jobbdetaljer med loggede strenger og bilder" loading="lazy">
-                </div>
-                <div>
-                    <h2><span class="en">&gt; The whole job in one place_</span><span class="no">&gt; Hele jobben samlet_</span></h2>
-                    <p class="en">Log passes with press and hold and group them into jobs. Share a job as CSV with photos to your computer, email or cloud. Full backup and restore, also when you change phones.</p>
-                    <p class="no">Logg strengene med trykk og hold, og samle dem i jobber. Del en jobb som CSV med bilder til PC, e-post eller sky. Full backup og gjenoppretting, også ved bytte av telefon.</p>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div class="funksjon">
-                <div>
-                    <h2><span class="en">&gt; Built-in stopwatch_</span><span class="no">&gt; Innebygd stoppeklokke_</span></h2>
-                    <p class="en">Start the stopwatch when the arc is struck and stop it when the arc is extinguished. The time goes straight into the calculation.</p>
-                    <p class="no">Start stoppeklokken når lysbuen tennes, og stopp den når den slukkes. Tiden går rett inn i beregningen.</p>
-                </div>
-                <div class="skjerm">
-                    <img class="en" src="bilder/v21/en/stoppeklokke.jpg" width="600" height="1304" alt="Stopwatch running during a weld pass" loading="lazy">
-                    <img class="no" src="bilder/v21/no/stoppeklokke.jpg" width="600" height="1304" alt="Stoppeklokken går under en sveisestreng" loading="lazy">
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <h2><span class="en">&gt; More_</span><span class="no">&gt; Mer_</span></h2>
-            <ul class="feature-list en">
-                <li>Works offline, and all data stays on your phone</li>
-                <li>Two themes: RETRO and FIN</li>
-                <li>Length in mm or cm</li>
-                <li>Norwegian and English</li>
-                <li>iPhone and Android</li>
-            </ul>
-            <ul class="feature-list no">
-                <li>Fungerer uten nett, og alle data blir liggende på telefonen</li>
-                <li>To tema: RETRO og FIN</li>
-                <li>Lengde i mm eller cm</li>
-                <li>Norsk og engelsk</li>
-                <li>iPhone og Android</li>
-            </ul>
-            <p class="dempet en">The information in the app is for guidance only. Always check against applicable standards and procedures (WPS) before use.</p>
-            <p class="dempet no">Informasjonen i appen er kun veiledende. Kontroller alltid mot gjeldende standarder og prosedyrer (WPS) før bruk.</p>
-        </section>
-
-        <footer>
-            <p>
-                <a href="HeatInputDisclaimer.html"><span class="en">Disclaimer</span><span class="no">Ansvarsfraskrivelse</span></a>
-                <a href="privacy.html"><span class="en">Privacy policy</span><span class="no">Personvernerklæring</span></a>
-            </p>
-            <p>Heat Input v2.1 | © 2026 Frode Halrynjo</p>
-        </footer>
+<body id="top">
+  <a class="skip-link" href="#main" data-no="Hopp til innholdet">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" data-anchor="top" aria-label="Heat Input" data-no-aria="Varmetilførsel"><img src="bilder/v21/apple-touch-icon.png" width="40" height="40" alt=""><span><span data-no="Varmetilførsel">Heat Input</span><span class="brand-dot">.</span></span></a>
+      <nav class="primary-nav" aria-label="Main navigation" data-no-aria="Hovedmeny"><a class="nav-back" href="index.html"><span aria-hidden="true">←</span><span data-no="Alle appene">All apps</span></a><a href="#workflow" data-anchor="workflow" data-no="Slik virker den">How it works</a><a href="#photos" data-anchor="photos" data-no="Bilder">Photos</a><a href="#support" data-anchor="support" data-no="Hjelp">Support</a></nav>
+      <div class="language-switch" aria-label="Language" data-no-aria="Språk" hidden><a href="#english" lang="en" hreflang="en" data-language="en" aria-label="English" aria-current="true">EN</a><span aria-hidden="true">/</span><a href="#norsk" lang="nb" hreflang="nb" data-language="no" aria-label="Norsk">NO</a></div>
     </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span data-no="VARMETILFØRSEL OG BUEENERGI">HEAT INPUT AND ARC ENERGY</span><span class="version">V2.1</span></p>
+        <h1 id="hero-title"><span data-no="Hver streng.">Every pass.</span><br><span class="text-green" data-no="Under kontroll.">Under control.</span></h1>
+        <p class="hero-lead" data-no="Verktøyet for jobben som krever kontroll og dokumentasjon.">The tool for work that demands control and documentation.</p>
+        <p class="hero-description" data-no="Varmetilførsel etter ISO 17671 eller bueenergi etter ISO/TR 18491, med logg over strengene, bilder og CSV-eksport. For iPhone og Android.">Heat input per ISO 17671 or arc energy per ISO/TR 18491, with pass log, photos and CSV export. For iPhone and Android.</p>
+        <div class="hero-actions"><a class="button button-primary" href="https://apple.co/4oZiqkv"><span>App Store</span><span aria-hidden="true">↗</span></a><a class="button button-quiet" href="https://play.google.com/store/apps/details?id=com.istidblip.heatinput"><span>Google Play</span><span aria-hidden="true">↗</span></a></div>
+        <ul class="trust-line" aria-label="At a glance" data-no-aria="Kort fortalt"><li><span class="check" aria-hidden="true">✓</span><span data-no="Virker uten nett">Works offline</span></li><li><span class="check" aria-hidden="true">✓</span><span data-no="Ingen konto">No account</span></li><li><span class="check" aria-hidden="true">✓</span><span data-no="Data blir på telefonen">Data stays on your phone</span></li></ul>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-cross cross-top" aria-hidden="true">+</div><div class="visual-cross cross-bottom" aria-hidden="true">+</div>
+        <div class="diagram-window">
+          <div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-no="FRA APPEN / VARMETILFØRSEL">APP VIEW / HEAT INPUT</span><span class="window-index" aria-hidden="true">01</span></div>
+          <a class="screenshot-link crop crop-main" href="bilder/v21/en/hoved.jpg" data-zoom data-scene="hoved" aria-label="Open the full main screen screenshot" data-no-aria="Åpne hele skjermbildet av hovedskjermen"><img src="bilder/v21/en/hoved.jpg" width="600" height="1304" fetchpriority="high" data-shot="hoved" alt="Main screen showing heat input 0.93 kJ/mm for a MAG pass: 25.0 V, 225 A, 280 mm in 58 seconds and k-factor 0.8." data-no-alt="Hovedskjermen med varmetilførsel 0,93 kJ/mm for en MAG-streng: 25,0 V, 225 A, 280 mm på 58 sekunder og k-faktor 0,8."><span class="expand-hint" aria-hidden="true">↗</span></a>
+          <div class="diagram-caption"><span data-no="MAG (135) · k 0,8">MAG (135) · k 0.8</span><span class="text-green">ISO 17671</span></div>
+        </div>
+        <div class="result-note"><span class="result-label"><span class="status-dot" aria-hidden="true"></span><span data-no="DENNE STRENGEN / EKSEMPEL">THIS PASS / EXAMPLE</span></span><div class="result-values"><span><small data-no="SPENNING">VOLTAGE</small><span data-no="25,0">25.0</span><span class="percent">V</span></span><span><small data-no="STRØM">CURRENT</small>225<span class="percent">A</span></span><span class="dilution-value"><small>kJ/mm</small><span data-no="0,93">0.93</span></span></div></div>
+        <p class="visual-footnote" data-no="Ekte skjermbilde fra appen. Trykk for å se hele bildet.">An actual app screenshot. Select it to see the full image.</p>
+      </div>
+    </section>
+    <div class="facts wrap" aria-label="App features" data-no-aria="Appens funksjoner"><div><strong>kJ/mm</strong><span data-no="varmetilførsel eller bueenergi">heat input or arc energy</span></div><div><strong>ISO 4063</strong><span data-no="sveisemetoder fra MMA til rørtråd">welding processes from MMA to cored wire</span></div><div><strong>CSV</strong><span data-no="eksport med bilder">export with photos</span></div><div><strong>100%</strong><span data-no="lokalt på telefonen din">local to your phone</span></div></div>
 
-    <script src="sprak.js"></script>
+    <section class="workflow section-space wrap" id="workflow" aria-labelledby="workflow-title">
+      <div class="section-heading"><div><p class="eyebrow" data-no="01 / FRA LYSBUE TIL LOGG">01 / FROM ARC TO LOG</p><h2 id="workflow-title"><span data-no="Tenn lysbuen.">Strike the arc.</span><br><span class="text-muted" data-no="Få tallet.">Get the number.</span></h2></div><p data-no="Gå fra spenning og strøm til en logget streng. Utforsk de tre trinnene nedenfor.">Go from voltage and current to a logged pass. Explore the three steps below.</p></div>
+      <div class="workflow-layout">
+        <div class="workflow-steps" aria-label="Steps" data-no-aria="Trinn">
+          <a class="workflow-step is-active" href="#scene-main" id="step-main" data-step="main"><span class="step-number">01</span><span class="step-copy"><strong data-no="Varmetilførsel på sekunder">Heat input in seconds</strong><span data-no="Legg inn spenning, strøm, lengde og tid, og få varmetilførsel (kJ/mm) etter ISO 17671 eller bueenergi etter ISO/TR 18491 med en gang. Sveisehastigheten regnes ut automatisk.">Enter voltage, current, length and time, and get heat input (kJ/mm) per ISO 17671 or arc energy per ISO/TR 18491 instantly. Travel speed is calculated automatically.</span></span><span class="step-arrow" aria-hidden="true">↗</span></a>
+          <a class="workflow-step" href="#scene-stopwatch" id="step-stopwatch" data-step="stopwatch"><span class="step-number">02</span><span class="step-copy"><strong data-no="Innebygd stoppeklokke">Built-in stopwatch</strong><span data-no="Start stoppeklokken når lysbuen tennes, og stopp den når den slukkes. Tiden går rett inn i beregningen.">Start the stopwatch when the arc is struck and stop it when the arc is extinguished. The time goes straight into the calculation.</span></span><span class="step-arrow" aria-hidden="true">↗</span></a>
+          <a class="workflow-step" href="#scene-passdata" id="step-passdata" data-step="passdata"><span class="step-number">03</span><span class="step-copy"><strong data-no="All sveisedata per streng">Full data for every pass</strong><span data-no="Registrer gass, flow, tilsettmateriale, diameter, trådmating, materialovergang, polaritet og interpasstemperatur. Gasser etter ISO 14175 og vanlige tilsettmaterialer er lagt inn, og du kan legge til dine egne.">Record gas, flow, filler, diameter, wire feed, transfer mode, polarity and interpass temperature. ISO 14175 gases and common fillers are included, and you can add your own.</span></span><span class="step-arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="workflow-showcase">
+          <figure class="scene" id="scene-main" data-panel="main"><div class="scene-bar"><span data-no="HOVEDSKJERMEN">THE MAIN SCREEN</span><span>01 / 03</span></div><a class="screenshot-link crop crop-main" href="bilder/v21/en/hoved.jpg" data-zoom data-scene="hoved" aria-label="Open the full main screen screenshot" data-no-aria="Åpne hele skjermbildet av hovedskjermen"><img src="bilder/v21/en/hoved.jpg" width="600" height="1304" loading="lazy" decoding="async" data-shot="hoved" alt="Main screen with process, k-factor, voltage, current, length and time, and the heat input for the pass." data-no-alt="Hovedskjermen med sveisemetode, k-faktor, spenning, strøm, lengde og tid, og varmetilførselen for strengen."><span class="expand-hint" aria-hidden="true">↗</span></a><figcaption><span data-no="Sveisemetoder etter ISO 4063: MMA, MIG, MAG, TIG, SAW, plasma og rørtråd.">Welding processes per ISO 4063: MMA, MIG, MAG, TIG, SAW, plasma and cored wire.</span><span class="mono" data-no="UTSNITT FRA APPEN">APP DETAIL</span></figcaption></figure>
+          <figure class="scene" id="scene-stopwatch" data-panel="stopwatch"><div class="scene-bar"><span data-no="STOPPEKLOKKEN">THE STOPWATCH</span><span>02 / 03</span></div><a class="screenshot-link crop crop-stopwatch" href="bilder/v21/en/stoppeklokke.jpg" data-zoom data-scene="stoppeklokke" aria-label="Open the full stopwatch screenshot" data-no-aria="Åpne hele skjermbildet av stoppeklokken"><img src="bilder/v21/en/stoppeklokke.jpg" width="600" height="1304" loading="lazy" decoding="async" data-shot="stoppeklokke" alt="Stopwatch running during a weld pass" data-no-alt="Stoppeklokken går under en sveisestreng"><span class="expand-hint" aria-hidden="true">↗</span></a><figcaption><span data-no="Tiden går rett inn i beregningen.">The time goes straight into the calculation.</span><span class="mono" data-no="UTSNITT FRA APPEN">APP DETAIL</span></figcaption></figure>
+          <figure class="scene" id="scene-passdata" data-panel="passdata"><div class="scene-bar"><span data-no="STRENGDATA">PASS DATA</span><span>03 / 03</span></div><a class="screenshot-link crop crop-passdata" href="bilder/v21/en/strengdata.jpg" data-zoom data-scene="strengdata" aria-label="Open the full pass data screenshot" data-no-aria="Åpne hele skjermbildet av strengdata"><img src="bilder/v21/en/strengdata.jpg" width="600" height="1304" loading="lazy" decoding="async" data-shot="strengdata" alt="Pass data with gas, filler, transfer mode, polarity, interpass and photos" data-no-alt="Strengdata med gass, tilsett, overføring, polaritet, interpass og bilder"><span class="expand-hint" aria-hidden="true">↗</span></a><figcaption><span data-no="Gasser etter ISO 14175 og vanlige tilsett er lagt inn.">ISO 14175 gases and common fillers are included.</span><span class="mono" data-no="UTSNITT FRA APPEN">APP DETAIL</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="reports section-space" id="photos" aria-labelledby="photos-title"><div class="wrap reports-layout">
+      <div class="report-composition"><span class="composition-label mono" data-no="FRA VERKSTEDET TIL RAPPORTEN">FROM THE WORKSHOP TO THE REPORT</span><a class="screenshot-link history-preview" href="bilder/v21/en/historikk.jpg" data-zoom data-scene="historikk" aria-label="Open the full job details screenshot" data-no-aria="Åpne hele skjermbildet av jobbdetaljene"><img src="bilder/v21/en/historikk.jpg" width="600" height="1304" loading="lazy" decoding="async" data-shot="historikk" alt="Job details with logged passes and photos" data-no-alt="Jobbdetaljer med loggede strenger og bilder"><span class="expand-hint" aria-hidden="true">↗</span></a><a class="screenshot-link photo-preview" href="bilder/v21/en/bilde.jpg" data-zoom data-scene="bilde" aria-label="Open the full photo screenshot" data-no-aria="Åpne hele skjermbildet av bildet"><img src="bilder/v21/en/bilde.jpg" width="600" height="1304" loading="lazy" decoding="async" data-shot="bilde" alt="Photo of a weld pass with weld data stamped at the bottom" data-no-alt="Bilde av en sveisestreng med sveisedata stemplet nederst"><span class="expand-hint" aria-hidden="true">↗</span></a><span class="report-stamp mono"><span class="status-dot" aria-hidden="true"></span><span data-no="FOTO. LOGG. DEL.">PHOTO. LOG. SHARE.</span></span></div>
+      <div class="reports-copy"><p class="eyebrow" data-no="02 / NYTT I 2.1">02 / NEW IN 2.1</p><h2 id="photos-title"><span data-no="Bilder">Photos</span><br><span class="text-muted" data-no="med sveisedata.">with weld data.</span></h2><p class="section-lead" data-no="Ta bilder av strengene med kameraet eller fra bildebiblioteket. Kamerabildene får sveisedataene stemplet nederst: streng, metode, spenning, strøm, kJ/mm og tid, så informasjonen følger bildet hvor det enn havner.">Take photos of your passes with the camera or from your photo library. Camera photos are stamped with the weld data: pass, process, voltage, current, kJ/mm and time, so the information follows the photo wherever it goes.</p><div class="report-benefit"><span class="benefit-icon mono" aria-hidden="true">01</span><div><h3 data-no="Bla og zoom">Swipe and zoom</h3><p data-no="Bla gjennom alle bildene i jobben og zoom inn på detaljer.">Swipe through every photo in a job and zoom in on details.</p></div></div><div class="report-benefit"><span class="benefit-icon mono" aria-hidden="true">02</span><div><h3 data-no="Hele jobben samlet">The whole job in one place</h3><p data-no="Logg strengene med trykk og hold, og samle dem i jobber. Del en jobb som CSV med bilder til PC, e-post eller sky.">Log passes with press and hold and group them into jobs. Share a job as CSV with photos to your computer, email or cloud.</p></div></div><div class="report-benefit"><span class="benefit-icon mono" aria-hidden="true">03</span><div><h3 data-no="Backup og gjenoppretting">Backup and restore</h3><p data-no="Full backup og gjenoppretting, også ved bytte av telefon.">Full backup and restore, also when you change phones.</p></div></div></div>
+    </div></section>
+
+    <section class="download section-space wrap" id="download" aria-labelledby="download-title">
+      <div class="download-copy"><p class="eyebrow" data-no="03 / LAST NED">03 / DOWNLOAD</p><h2 id="download-title"><span data-no="Klar for">Ready for</span><br><span class="text-green" data-no="neste streng.">the next pass.</span></h2><p data-no="To tema, RETRO og FIN. Lengde i mm eller cm. Alt virker uten nett, og alle data blir liggende på telefonen.">Two themes, RETRO and FIN. Length in mm or cm. Everything works offline, and all data stays on your phone.</p></div>
+      <div class="availability"><p class="availability-intro" data-no="Versjon 2.1 er tilgjengelig nå.">Version 2.1 is available now.</p><div class="platform"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="6" y="2" width="16" height="24" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M11 5h6M12 23h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><strong>Android</strong><span>Google Play</span></div><a class="store-link" href="https://play.google.com/store/apps/details?id=com.istidblip.heatinput"><span data-no="Last ned ↗">Download ↗</span></a></div><div class="platform"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="6" y="2" width="16" height="24" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="22" r="1" fill="currentColor"/></svg><div><strong>iPhone</strong><span>App Store</span></div><a class="store-link" href="https://apple.co/4oZiqkv"><span data-no="Last ned ↗">Download ↗</span></a></div><p class="availability-languages"><span class="status-dot" aria-hidden="true"></span><span data-no="Tilgjengelig på norsk og engelsk">Available in Norwegian and English</span></p></div>
+    </section>
+
+    <section class="support section-space" id="support" aria-labelledby="support-title"><div class="wrap support-layout">
+      <div class="support-copy"><p class="eyebrow" data-no="04 / HJELP OG KONTAKT">04 / HELP &amp; SUPPORT</p><h2 id="support-title" data-no="Trenger du hjelp?">Need a hand?</h2><p data-no="Jeg hjelper gjerne. Send appversjon, hvilken enhet du bruker og en kort beskrivelse av problemet.">Happy to help. Send the app version, your device and a short description of the problem.</p><a class="support-email" href="mailto:frodehs@gmail.com">frodehs@gmail.com<span aria-hidden="true">↗</span></a><p class="developer-note"><img src="bilder/v21/apple-touch-icon.png" width="28" height="28" alt=""><span data-no="Utviklet av Frode Halrynjo">Built by Frode Halrynjo</span></p></div>
+      <div class="faq">
+        <details open><summary data-no="Virker appen uten internett?">Does it work without an internet connection?</summary><p data-no="Ja. Appen kobler seg ikke til internett. Alt du legger inn, også bildene, lagres bare på enheten din. Filer forlater telefonen bare når du selv eksporterer eller deler dem.">Yes. The app does not connect to the internet. Everything you enter, including photos, is stored only on your device. Files only leave your phone when you export or share them yourself.</p></details>
+        <details><summary data-no="Hvilke standarder bruker appen?">Which standards does the app use?</summary><p data-no="Varmetilførsel etter ISO 17671 og bueenergi etter ISO/TR 18491. Sveisemetodene følger ISO 4063, og gassene følger ISO 14175.">Heat input per ISO 17671 and arc energy per ISO/TR 18491. Welding processes follow ISO 4063, and gases follow ISO 14175.</p></details>
+        <details><summary data-no="Kan jeg ta med dataene til en ny telefon?">Can I move my data to a new phone?</summary><p data-no="Ja. Lagre en full backup som ZIP-fil, og gjenopprett den på den nye telefonen. En jobb kan også eksporteres som CSV med bildene i en ZIP-fil.">Yes. Save a full backup as a ZIP file and restore it on the new phone. A job can also be exported as CSV, with the photos in a ZIP file.</p></details>
+        <details><summary data-no="Kan resultatet brukes direkte i produksjon?">Can I use the result directly in production?</summary><p data-no="Informasjonen i appen er kun veiledende. Kontroller alltid mot gjeldende standarder og prosedyrer (WPS) før bruk.">The information in the app is for guidance only. Always check against applicable standards and procedures (WPS) before use.</p></details>
+      </div>
+    </div></section>
+    <aside class="use-note wrap"><span class="mono" aria-hidden="true">i</span><p data-no="Informasjonen i appen er kun veiledende. Kontroller alltid mot gjeldende standarder og prosedyrer (WPS) før bruk.">The information in the app is for guidance only. Always check against applicable standards and procedures (WPS) before use.</p></aside>
+  </main>
+  <footer class="site-footer wrap"><a class="brand footer-brand" href="#top" data-anchor="top"><span data-no="Varmetilførsel">Heat Input</span><span class="brand-dot">.</span></a><p>© 2026 Frode Halrynjo<span class="footer-version"> / V2.1</span></p><nav aria-label="Footer navigation" data-no-aria="Bunnmeny"><a href="HeatInputDisclaimer.html" data-no="Ansvarsfraskrivelse">Disclaimer</a><a href="privacy.html" data-no="Personvern">Privacy</a><a href="index.html" data-no="Alle appene">All apps</a><a href="#support" data-anchor="support" data-no="Kontakt">Contact</a></nav></footer>
+  <dialog class="image-dialog" aria-labelledby="image-dialog-title"><div class="dialog-inner"><div class="dialog-header"><p id="image-dialog-title" data-no="Skjermbilde fra Varmetilførsel">Heat Input app screenshot</p><form method="dialog"><button class="dialog-close" type="submit" autofocus><span data-no="Lukk">Close</span><span aria-hidden="true">×</span></button></form></div><img class="dialog-image" alt=""><p class="dialog-help" data-no="Hele bildet vises uten beskjæring. Trykk Escape eller utenfor bildet for å lukke.">Full image, without cropping. Press Escape or select the backdrop to close.</p></div></dialog>
 </body>
 </html>

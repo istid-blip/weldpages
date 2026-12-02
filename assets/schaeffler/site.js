@@ -18,7 +18,13 @@
   const screenshotLinks = [...document.querySelectorAll("[data-zoom]")];
   const dialog = document.querySelector(".image-dialog");
   const dialogImage = dialog.querySelector(".dialog-image");
-  let language = "en";
+  // Språket: adressen (#norsk eller #english), ellers det sist valgte på nettstedet, ellers nettleserens språk.
+  let language = (() => {
+    let saved = null;
+    try { saved = localStorage.getItem("sprak"); } catch (e) {}
+    if (saved === "no" || saved === "en") return saved;
+    return /^(nb|nn|no)\b/i.test(navigator.language || "") ? "no" : "en";
+  })();
   let lastSection = null;
   let zoomSource = null;
 
@@ -34,6 +40,7 @@
 
   function renderLanguage(nextLanguage, section) {
     language = nextLanguage;
+    try { localStorage.setItem("sprak", language); } catch (e) {}
     document.documentElement.lang = language === "no" ? "nb" : "en";
     copy.forEach(({ node, en, no }) => { node.textContent = language === "no" ? no : en; });
     attributes.forEach(({ node, name, en, no }) => {
