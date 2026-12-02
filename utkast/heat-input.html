@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Utkast til sammenligning: skal ikke inn i søkemotorer. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4f2ec">
+  <meta name="description" content="Heat input per ISO 17671 or arc energy per ISO/TR 18491, with pass log, photos and CSV export. For iPhone and Android." data-no-content="Varmetilførsel etter ISO 17671 eller bueenergi etter ISO/TR 18491, med logg over strengene, bilder og CSV-eksport. For iPhone og Android.">
+  <link rel="icon" type="image/png" href="../bilder/v21/favicon.png">
+  <link rel="apple-touch-icon" href="../bilder/v21/apple-touch-icon.png">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <title data-no="Varmetilførsel — hver streng under kontroll (utkast B)">Heat Input — every pass under control (draft B)</title>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main" data-no="Hopp til innholdet">Skip to content</a>
+  <div class="draft-bar"><div class="wrap"><span class="draft-tag" data-no="UTKAST B">DRAFT B</span><span class="draft-note" data-no="Alternativ stil til sammenligning">Alternative style for comparison</span><a href="../heat-input.html" data-no="Se dagens side →">See the current page →</a></div></div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <nav class="crumbs" aria-label="Breadcrumb" data-no-aria="Brødsmulesti"><a class="home" href="index.html"><span aria-hidden="true">←</span><span data-no="Sveiseapper">Welding apps</span></a><span class="sep" aria-hidden="true">/</span><span class="here" aria-current="page"><img src="../bilder/v21/apple-touch-icon.png" width="26" height="26" alt=""><span data-no="Varmetilførsel">Heat Input</span></span></nav>
+      <nav class="page-nav" aria-label="On this page" data-no-aria="På denne siden"><a href="#workflow" data-no="Slik virker den">How it works</a><a href="#photos" data-no="Bilder">Photos</a><a href="#support" data-no="Hjelp">Support</a><a class="nav-cta" href="#download" data-no="Last ned">Download</a></nav>
+      <div class="language-switch" role="group" aria-label="Language" data-no-aria="Språk" hidden><button type="button" data-language="no" lang="nb" aria-label="Norsk">NO</button><button type="button" data-language="en" lang="en" aria-label="English">EN</button></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="label"><span data-no="Varmetilførsel og bueenergi">Heat input and arc energy</span><span class="chip">V2.1</span></p>
+        <h1 id="hero-title"><span data-no="Hver streng.">Every pass.</span><br><span class="mark" data-no="Under kontroll.">Under control.</span></h1>
+        <p class="lead" data-no="Verktøyet for jobben som krever kontroll og dokumentasjon.">The tool for work that demands control and documentation.</p>
+        <p class="sub" data-no="Varmetilførsel etter ISO 17671 eller bueenergi etter ISO/TR 18491, med logg over strengene, bilder og CSV-eksport. For iPhone og Android.">Heat input per ISO 17671 or arc energy per ISO/TR 18491, with pass log, photos and CSV export. For iPhone and Android.</p>
+        <div class="actions"><a class="button button-primary" href="https://apple.co/4oZiqkv"><span>App Store</span><span aria-hidden="true">↗</span></a><a class="button button-quiet" href="https://play.google.com/store/apps/details?id=com.istidblip.heatinput"><span>Google Play</span><span aria-hidden="true">↗</span></a></div>
+        <ul class="ticks" aria-label="At a glance" data-no-aria="Kort fortalt"><li data-no="Virker uten nett">Works offline</li><li data-no="Ingen konto">No account</li><li data-no="Data blir på telefonen">Data stays on your phone</li></ul>
+      </div>
+      <div class="hero-phones">
+        <div class="phone phone-front"><img src="../bilder/v21/en/hoved.jpg" data-shot="../bilder/v21/{lang}/hoved.jpg" width="600" height="1303" fetchpriority="high" alt="Main screen showing heat input 0.93 kJ/mm for a MAG pass: 25.0 V, 225 A, 280 mm in 58 seconds and k-factor 0.8." data-no-alt="Hovedskjermen med varmetilførsel 0,93 kJ/mm for en MAG-streng: 25,0 V, 225 A, 280 mm på 58 sekunder og k-faktor 0,8."></div>
+        <div class="phone phone-back"><img src="../bilder/v21/en/bilde.jpg" data-shot="../bilder/v21/{lang}/bilde.jpg" width="600" height="1303" alt="Photo of a weld pass with weld data stamped at the bottom" data-no-alt="Bilde av en sveisestreng med sveisedata stemplet nederst"></div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="equation-label"><div class="wrap">
+      <div class="equation">
+        <div><p class="label" id="equation-label" data-no="Denne strengen / eksempel">This pass / example</p><p class="equation-note"><span data-no="MAG (135) · k 0,8">MAG (135) · k 0.8</span> · ISO 17671</p></div>
+        <div class="eq" role="img" aria-label="0.8 times 25.0 volts times 225 amperes, divided by 280 millimetres per 58 seconds times 1000, equals 0.93 kilojoules per millimetre." data-no-aria="0,8 ganger 25,0 volt ganger 225 ampere, delt på 280 millimeter per 58 sekunder ganger 1000, er lik 0,93 kilojoule per millimeter.">
+          <span class="q"><small data-no="k-faktor">k-factor</small><span data-no="0,8">0.8</span></span>
+          <span class="op">×</span>
+          <span class="frac">
+            <span class="row"><span class="q"><small data-no="Spenning">Voltage</small><span><span data-no="25,0">25.0</span> V</span></span><span class="op">×</span><span class="q"><small data-no="Strøm">Current</small><span>225 A</span></span></span>
+            <span class="row"><span class="q"><small data-no="Lengde">Length</small><span>280 mm</span></span><span class="op">/</span><span class="q"><small data-no="Tid">Time</small><span>58 s</span></span><span class="op">×</span><span>10³</span></span>
+          </span>
+          <span class="eq-result"><span class="op">=</span><span class="mark" data-no="0,93">0.93</span><span class="unit">kJ/mm</span></span>
+        </div>
+      </div>
+      <div class="facts" role="group" aria-label="App features" data-no-aria="Appens funksjoner"><div><strong>kJ/mm</strong><span data-no="varmetilførsel eller bueenergi">heat input or arc energy</span></div><div><strong>ISO 4063</strong><span data-no="sveisemetoder fra MMA til rørtråd">welding processes from MMA to cored wire</span></div><div><strong>CSV</strong><span data-no="eksport med bilder">export with photos</span></div><div><strong>100%</strong><span data-no="lokalt på telefonen din">local to your phone</span></div></div>
+    </div></section>
+
+    <section class="section wrap" id="workflow" aria-labelledby="workflow-title">
+      <div class="section-head"><div><p class="label" data-no="Fra lysbue til logg">From arc to log</p><h2 id="workflow-title"><span data-no="Tenn lysbuen.">Strike the arc.</span> <span class="soft" data-no="Få tallet.">Get the number.</span></h2></div><p data-no="Gå fra spenning og strøm til en logget streng. Utforsk de tre trinnene nedenfor.">Go from voltage and current to a logged pass. Explore the three steps below.</p></div>
+      <ol class="steps">
+        <li class="step"><div class="phone"><img src="../bilder/v21/en/hoved.jpg" data-shot="../bilder/v21/{lang}/hoved.jpg" width="600" height="1303" loading="lazy" decoding="async" alt="Main screen with process, k-factor, voltage, current, length and time, and the heat input for the pass." data-no-alt="Hovedskjermen med sveisemetode, k-faktor, spenning, strøm, lengde og tid, og varmetilførselen for strengen."></div><div class="step-copy"><span class="num">01</span><h3 data-no="Varmetilførsel på sekunder">Heat input in seconds</h3><p data-no="Legg inn spenning, strøm, lengde og tid, og få varmetilførsel (kJ/mm) etter ISO 17671 eller bueenergi etter ISO/TR 18491 med en gang. Sveisehastigheten regnes ut automatisk.">Enter voltage, current, length and time, and get heat input (kJ/mm) per ISO 17671 or arc energy per ISO/TR 18491 instantly. Travel speed is calculated automatically.</p></div></li>
+        <li class="step"><div class="phone"><img src="../bilder/v21/en/stoppeklokke.jpg" data-shot="../bilder/v21/{lang}/stoppeklokke.jpg" width="600" height="1303" loading="lazy" decoding="async" alt="Stopwatch running during a weld pass" data-no-alt="Stoppeklokken går under en sveisestreng"></div><div class="step-copy"><span class="num">02</span><h3 data-no="Innebygd stoppeklokke">Built-in stopwatch</h3><p data-no="Start stoppeklokken når lysbuen tennes, og stopp den når den slukkes. Tiden går rett inn i beregningen.">Start the stopwatch when the arc is struck and stop it when the arc is extinguished. The time goes straight into the calculation.</p></div></li>
+        <li class="step"><div class="phone"><img src="../bilder/v21/en/strengdata.jpg" data-shot="../bilder/v21/{lang}/strengdata.jpg" width="600" height="1303" loading="lazy" decoding="async" alt="Pass data with gas, filler, transfer mode, polarity, interpass and photos" data-no-alt="Strengdata med gass, tilsett, overføring, polaritet, interpass og bilder"></div><div class="step-copy"><span class="num">03</span><h3 data-no="All sveisedata per streng">Full data for every pass</h3><p data-no="Registrer gass, flow, tilsettmateriale, diameter, trådmating, materialovergang, polaritet og interpasstemperatur. Gasser etter ISO 14175 og vanlige tilsettmaterialer er lagt inn, og du kan legge til dine egne.">Record gas, flow, filler, diameter, wire feed, transfer mode, polarity and interpass temperature. ISO 14175 gases and common fillers are included, and you can add your own.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="photos" id="photos" aria-labelledby="photos-title"><div class="wrap photos-layout">
+      <div class="photo-stage">
+        <figure class="print"><div class="print-crop"><img src="../bilder/v21/en/bilde.jpg" data-shot="../bilder/v21/{lang}/bilde.jpg" width="600" height="1303" loading="lazy" decoding="async" alt="Photo of a weld pass with weld data stamped at the bottom" data-no-alt="Bilde av en sveisestreng med sveisedata stemplet nederst"></div></figure>
+        <div class="phone"><img src="../bilder/v21/en/historikk.jpg" data-shot="../bilder/v21/{lang}/historikk.jpg" width="600" height="1303" loading="lazy" decoding="async" alt="Job details with logged passes and photos" data-no-alt="Jobbdetaljer med loggede strenger og bilder"></div>
+      </div>
+      <div>
+        <p class="label" data-no="Nytt i 2.1">New in 2.1</p>
+        <h2 id="photos-title"><span data-no="Bilder">Photos</span> <span class="soft" data-no="med sveisedata.">with weld data.</span></h2>
+        <p class="section-lead" data-no="Ta bilder av strengene med kameraet eller fra bildebiblioteket. Kamerabildene får sveisedataene stemplet nederst: streng, metode, spenning, strøm, kJ/mm og tid, så informasjonen følger bildet hvor det enn havner.">Take photos of your passes with the camera or from your photo library. Camera photos are stamped with the weld data: pass, process, voltage, current, kJ/mm and time, so the information follows the photo wherever it goes.</p>
+        <ul class="benefits">
+          <li><span class="num" aria-hidden="true">01</span><h3 data-no="Bla og zoom">Swipe and zoom</h3><p data-no="Bla gjennom alle bildene i jobben og zoom inn på detaljer.">Swipe through every photo in a job and zoom in on details.</p></li>
+          <li><span class="num" aria-hidden="true">02</span><h3 data-no="Hele jobben samlet">The whole job in one place</h3><p data-no="Logg strengene med trykk og hold, og samle dem i jobber. Del en jobb som CSV med bilder til PC, e-post eller sky.">Log passes with press and hold and group them into jobs. Share a job as CSV with photos to your computer, email or cloud.</p></li>
+          <li><span class="num" aria-hidden="true">03</span><h3 data-no="Backup og gjenoppretting">Backup and restore</h3><p data-no="Full backup og gjenoppretting, også ved bytte av telefon.">Full backup and restore, also when you change phones.</p></li>
+        </ul>
+      </div>
+    </div></section>
+
+    <section class="section wrap" id="download" aria-labelledby="download-title">
+      <div class="download">
+        <div>
+          <img class="download-icon" src="../bilder/v21/apple-touch-icon.png" width="64" height="64" alt="">
+          <p class="label" data-no="Last ned">Download</p>
+          <h2 id="download-title"><span data-no="Klar for">Ready for</span> <span class="green" data-no="neste streng.">the next pass.</span></h2>
+          <p data-no="To tema, RETRO og FIN. Lengde i mm eller cm. Alt virker uten nett, og alle data blir liggende på telefonen.">Two themes, RETRO and FIN. Length in mm or cm. Everything works offline, and all data stays on your phone.</p>
+        </div>
+        <div class="stores">
+          <a class="store" href="https://apple.co/4oZiqkv"><span><small>iPhone</small><strong>App Store</strong></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.istidblip.heatinput"><span><small>Android</small><strong>Google Play</strong></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <p class="stores-note"><span data-no="Versjon 2.1 er tilgjengelig nå.">Version 2.1 is available now.</span> <span data-no="Tilgjengelig på norsk og engelsk.">Available in Norwegian and English.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="support wrap" id="support" aria-labelledby="support-title">
+      <div class="support-copy">
+        <p class="label" data-no="Hjelp og kontakt">Help &amp; support</p>
+        <h2 id="support-title" data-no="Trenger du hjelp?">Need a hand?</h2>
+        <p data-no="Jeg hjelper gjerne. Send appversjon, hvilken enhet du bruker og en kort beskrivelse av problemet.">Happy to help. Send the app version, your device and a short description of the problem.</p>
+        <a class="email" href="mailto:frodehs@gmail.com">frodehs@gmail.com<span aria-hidden="true">↗</span></a>
+        <p class="byline"><img src="../bilder/v21/apple-touch-icon.png" width="26" height="26" alt=""><span data-no="Utviklet av Frode Halrynjo">Built by Frode Halrynjo</span></p>
+      </div>
+      <div class="faq">
+        <details open><summary data-no="Virker appen uten internett?">Does it work without an internet connection?</summary><p data-no="Ja. Appen kobler seg ikke til internett. Alt du legger inn, også bildene, lagres bare på enheten din. Filer forlater telefonen bare når du selv eksporterer eller deler dem.">Yes. The app does not connect to the internet. Everything you enter, including photos, is stored only on your device. Files only leave your phone when you export or share them yourself.</p></details>
+        <details><summary data-no="Hvilke standarder bruker appen?">Which standards does the app use?</summary><p data-no="Varmetilførsel etter ISO 17671 og bueenergi etter ISO/TR 18491. Sveisemetodene følger ISO 4063, og gassene følger ISO 14175.">Heat input per ISO 17671 and arc energy per ISO/TR 18491. Welding processes follow ISO 4063, and gases follow ISO 14175.</p></details>
+        <details><summary data-no="Kan jeg ta med dataene til en ny telefon?">Can I move my data to a new phone?</summary><p data-no="Ja. Lagre en full backup som ZIP-fil, og gjenopprett den på den nye telefonen. En jobb kan også eksporteres som CSV med bildene i en ZIP-fil.">Yes. Save a full backup as a ZIP file and restore it on the new phone. A job can also be exported as CSV, with the photos in a ZIP file.</p></details>
+        <details><summary data-no="Kan resultatet brukes direkte i produksjon?">Can I use the result directly in production?</summary><p data-no="Informasjonen i appen er kun veiledende. Kontroller alltid mot gjeldende standarder og prosedyrer (WPS) før bruk.">The information in the app is for guidance only. Always check against applicable standards and procedures (WPS) before use.</p></details>
+      </div>
+    </section>
+    <aside class="note wrap"><span class="i" aria-hidden="true">i</span><p data-no="Informasjonen i appen er kun veiledende. Kontroller alltid mot gjeldende standarder og prosedyrer (WPS) før bruk.">The information in the app is for guidance only. Always check against applicable standards and procedures (WPS) before use.</p></aside>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><span data-no="Sveiseapper">Welding apps</span><span class="brand-dot" aria-hidden="true"></span></a><p>© 2026 Frode Halrynjo / V2.1</p><nav aria-label="Footer navigation" data-no-aria="Bunnmeny"><a href="../HeatInputDisclaimer.html" data-no="Ansvarsfraskrivelse">Disclaimer</a><a href="../privacy.html" data-no="Personvern">Privacy</a><a href="index.html" data-no="Alle appene">All apps</a><a href="#support" data-no="Kontakt">Contact</a></nav></div></footer>
+</body>
+</html>
