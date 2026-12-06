@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-sprak="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schaeffler | Privacy Policy</title>
+    <meta name="description" content="Privacy policy for the Schaeffler app. The app works offline and does not collect or transmit personal data.">
+    <meta name="theme-color" content="#f4f2ec">
+    <link rel="icon" type="image/png" href="bilder/ikoner/schaeffler.png">
+    <link rel="apple-touch-icon" href="bilder/ikoner/schaeffler.png">
+    <link rel="stylesheet" href="dokument.css">
+
+    <script>
+        // Samme språkvalg og tema som appsiden: lagret valg, ellers nettleserens språk og systemets tema
+        (function () {
+            var tema = null;
+            try { tema = localStorage.getItem('tema'); } catch (e) {}
+            if (tema === 'mork' || (tema !== 'lys' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-tema', 'mork');
+            }
+            var lagret = null;
+            try { lagret = localStorage.getItem('sprak'); } catch (e) {}
+            var sprak = lagret || (/^(nb|nn|no)\b/i.test(navigator.language || '') ? 'no' : 'en');
+            document.documentElement.setAttribute('data-sprak', sprak);
+            document.documentElement.setAttribute('lang', sprak === 'no' ? 'nb' : 'en');
+        })();
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav class="top-nav">
+            <a href="schaeffler.html" class="btn"><span aria-hidden="true">←</span><span class="en">Back</span><span class="no">Tilbake</span></a>
+            <div class="sprakvalg" role="group" aria-label="Language / Språk">
+                <button type="button" data-velg="no" aria-pressed="false">NO</button>
+                <button type="button" data-velg="en" aria-pressed="false">EN</button>
+            </div>
+        </nav>
+
+        <article class="en" lang="en">
+            <h1>Privacy Policy</h1>
+            <p class="dato">Schaeffler for Android, iPhone and iPad<br>Last updated: 6 December 2026. Developer: Frode Halrynjo.</p>
+            <p>Schaeffler is a free welding calculation app for Android, iPhone and iPad. It works offline and does not require an account. There are no ads, subscriptions, in-app purchases, analytics or tracking SDKs.</p>
+
+            <h2>Data on your device</h2>
+            <p>The app stores the calculations and names you enter, material compositions, custom alloys, history, the current draft and preferences locally on your device. These data are used to provide calculations, saved history and your chosen settings. The developer does not collect or receive these app data or device identifiers through the app.</p>
+            <p>The app uses the operating system's app storage and access controls. It does not require camera, microphone, contacts or location permissions. There is no developer-operated server or automatic upload of your calculations.</p>
+
+            <h2>Export, sharing and backups</h2>
+            <p>You can generate PDF reports and export or import JSON backups containing history and custom alloys. These actions occur only when you choose them. You select the destination or recipient through the operating system's document picker or share sheet. A destination you choose, such as cloud storage, email or a messaging app, handles the exported file under that service's own terms and privacy policy. The developer does not receive the file unless you choose to send it to the developer.</p>
+            <p>Device or app data may also be included in operating-system backups, depending on your device settings. You control those backups through your operating system or backup provider; the developer cannot access them.</p>
+
+            <h2>Retention and deletion</h2>
+            <p>Saved app data remain on your device until you remove them, clear the app's data where supported, or delete the app. Temporary PDF and export files may remain in the app's cache until the operating system or app deletion removes them. Files you have exported outside the app and operating-system backups are separate copies and must be deleted from their respective locations if you no longer want them.</p>
+
+            <h2>External links and support</h2>
+            <p>Opening a support or privacy link uses your browser. The website or hosting provider may process ordinary web request information under its own policies. If you contact support, your email provider and the developer's email provider process that message. The developer uses the information you choose to send to respond to your enquiry. Do not include confidential calculations or personal information that is unnecessary for your question.</p>
+
+            <h2>Contact and changes</h2>
+            <p>For support or privacy questions, contact Frode Halrynjo at <a href="mailto:frodehs@gmail.com">frodehs@gmail.com</a>. Support: <a href="schaeffler.html#support">the Schaeffler page</a>. Updates to this policy will be published on this page with an updated date.</p>
+        </article>
+
+        <article class="no" lang="nb">
+            <h1>Personvernerklæring</h1>
+            <p class="dato">Schaeffler for Android, iPhone og iPad<br>Sist oppdatert: 6. desember 2026. Utvikler: Frode Halrynjo.</p>
+            <p>Schaeffler er en gratis beregningsapp for sveising på Android, iPhone og iPad. Appen virker uten nett og krever ingen konto. Den har ingen reklame, abonnement, kjøp i appen, analyseverktøy eller sporings-SDK-er.</p>
+
+            <h2>Data på enheten din</h2>
+            <p>Appen lagrer beregningene og navnene du skriver inn, materialsammensetninger, egne legeringer, historikk, gjeldende utkast og innstillinger lokalt på enheten din. Dataene brukes til beregninger, lagret historikk og innstillingene du har valgt. Utvikleren samler ikke inn eller mottar disse appdataene eller enhetsidentifikatorer gjennom appen.</p>
+            <p>Appen bruker operativsystemets applagring og tilgangskontroll. Den trenger ikke tilgang til kamera, mikrofon, kontakter eller posisjon. Det finnes ingen utviklerdrevet server eller automatisk opplasting av beregningene dine.</p>
+
+            <h2>Eksport, deling og sikkerhetskopier</h2>
+            <p>Du kan lage PDF-rapporter og eksportere eller importere JSON-sikkerhetskopier med historikk og egne legeringer. Dette skjer bare når du velger det. Du velger lagringssted eller mottaker gjennom operativsystemets filvelger eller delingsark. Et sted du velger, som skylagring, e-post eller en meldingsapp, behandler den eksporterte filen etter tjenestens egne vilkår og personvernregler. Utvikleren mottar ikke filen med mindre du selv velger å sende den til utvikleren.</p>
+            <p>Enhets- eller appdata kan også inngå i operativsystemets sikkerhetskopier, avhengig av innstillingene på enheten. Du styrer disse gjennom operativsystemet eller sikkerhetskopileverandøren. Utvikleren har ikke tilgang til dem.</p>
+
+            <h2>Lagringstid og sletting</h2>
+            <p>Lagrede appdata blir på enheten til du fjerner dem, tømmer appdata der dette støttes, eller sletter appen. Midlertidige PDF- og eksportfiler kan bli i appens hurtiglager til operativsystemet eller sletting av appen fjerner dem. Filer du har eksportert utenfor appen, og operativsystemets sikkerhetskopier, er egne kopier. Slett disse på de respektive stedene hvis du ikke lenger ønsker å beholde dem.</p>
+
+            <h2>Eksterne lenker og support</h2>
+            <p>Personvern- og supportlenker åpnes i nettleseren. Nettstedet eller vertstjenesten kan behandle vanlig informasjon om nettforespørsler etter sine egne regler. Kontakter du support, behandles meldingen av din og utviklerens e-postleverandør. Utvikleren bruker opplysningene du velger å sende for å svare på henvendelsen. Unngå å sende fortrolige beregninger eller personopplysninger som ikke er nødvendige for spørsmålet.</p>
+
+            <h2>Kontakt og endringer</h2>
+            <p>Kontakt Frode Halrynjo på <a href="mailto:frodehs@gmail.com">frodehs@gmail.com</a> ved spørsmål om appen eller personvern. Support: <a href="schaeffler.html#norsk/support">Schaeffler-siden</a>. Endringer i erklæringen publiseres på denne siden med oppdatert dato.</p>
+        </article>
+
+        <footer>
+            <p>Schaeffler | © 2026 Frode Halrynjo</p>
+        </footer>
+    </div>
+
+    <script src="sprak.js"></script>
+</body>
+</html>
