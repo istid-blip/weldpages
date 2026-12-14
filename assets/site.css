@@ -106,6 +106,8 @@ h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.04; lett
 .crumbs { display: flex; align-items: center; gap: 10px; min-width: 0; font: 500 15px/1 var(--head); white-space: nowrap; }
 .crumbs .home { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); }
 .crumbs .home:hover { color: var(--ink); }
+/* Huset er det samme som i Weldtoolbox (Material «home», fylt) */
+.crumbs .home svg { flex: none; width: 18px; height: 18px; }
 .crumbs .sep { color: var(--faint); }
 .crumbs .here { display: inline-flex; align-items: center; gap: 9px; min-width: 0; font-weight: 700; }
 .crumbs .here img { border-radius: 7px; }

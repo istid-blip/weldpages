@@ -18,9 +18,11 @@
             if (tema === 'mork' || (tema !== 'lys' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.documentElement.setAttribute('data-tema', 'mork');
             }
+            // Adressen (#norsk eller #english) går foran, så appen kan åpne siden på sitt eget språk
+            var fraAdresse = { norsk: 'no', english: 'en' }[location.hash.slice(1).split('/')[0]] || null;
             var lagret = null;
             try { lagret = localStorage.getItem('sprak'); } catch (e) {}
-            var sprak = lagret || (/^(nb|nn|no)\b/i.test(navigator.language || '') ? 'no' : 'en');
+            var sprak = fraAdresse || lagret || (/^(nb|nn|no)\b/i.test(navigator.language || '') ? 'no' : 'en');
             document.documentElement.setAttribute('data-sprak', sprak);
             document.documentElement.setAttribute('lang', sprak === 'no' ? 'nb' : 'en');
         })();
@@ -38,7 +40,7 @@
 
         <article class="en" lang="en">
             <h1>Privacy Policy</h1>
-            <p class="dato">Schaeffler for Android, iPhone and iPad<br>Last updated: 6 December 2026. Developer: Frode Halrynjo.</p>
+            <p class="dato">Schaeffler for Android, iPhone and iPad (listed as “Schaeffler App” in the App Store and Google Play)<br>Last updated: 14 December 2026. Developer: Frode Halrynjo.</p>
             <p>Schaeffler is a free welding calculation app for Android, iPhone and iPad. It works offline and does not require an account. There are no ads, subscriptions, in-app purchases, analytics or tracking SDKs.</p>
 
             <h2>Data on your device</h2>
@@ -55,13 +57,19 @@
             <h2>External links and support</h2>
             <p>Opening a support or privacy link uses your browser. The website or hosting provider may process ordinary web request information under its own policies. If you contact support, your email provider and the developer's email provider process that message. The developer uses the information you choose to send to respond to your enquiry. Do not include confidential calculations or personal information that is unnecessary for your question.</p>
 
+            <h2>App stores</h2>
+            <p>The app is downloaded and updated through the App Store or Google Play. Apple and Google process data about downloads and, if you have allowed it in your device settings, crash reports and usage statistics, under their own privacy policies. The developer may see this only as anonymous, aggregated statistics.</p>
+
+            <h2>Your rights</h2>
+            <p>The developer, Frode Halrynjo, is the controller for personal data in support emails. The legal basis is the developer's legitimate interest in answering your enquiry. Emails are kept only as long as needed to answer and follow up the enquiry. You can ask for access to, correction of or deletion of your enquiries by contacting the developer. You also have the right to complain to the Norwegian Data Protection Authority (Datatilsynet, <a href="https://www.datatilsynet.no/en/">datatilsynet.no</a>).</p>
+
             <h2>Contact and changes</h2>
             <p>For support or privacy questions, contact Frode Halrynjo at <a href="mailto:frodehs@gmail.com">frodehs@gmail.com</a>. Support: <a href="schaeffler.html#support">the Schaeffler page</a>. Updates to this policy will be published on this page with an updated date.</p>
         </article>
 
         <article class="no" lang="nb">
             <h1>Personvernerklæring</h1>
-            <p class="dato">Schaeffler for Android, iPhone og iPad<br>Sist oppdatert: 6. desember 2026. Utvikler: Frode Halrynjo.</p>
+            <p class="dato">Schaeffler for Android, iPhone og iPad («Schaeffler App» i App Store og Google Play)<br>Sist oppdatert: 14. desember 2026. Utvikler: Frode Halrynjo.</p>
             <p>Schaeffler er en gratis beregningsapp for sveising på Android, iPhone og iPad. Appen virker uten nett og krever ingen konto. Den har ingen reklame, abonnement, kjøp i appen, analyseverktøy eller sporings-SDK-er.</p>
 
             <h2>Data på enheten din</h2>
@@ -77,6 +85,12 @@
 
             <h2>Eksterne lenker og support</h2>
             <p>Personvern- og supportlenker åpnes i nettleseren. Nettstedet eller vertstjenesten kan behandle vanlig informasjon om nettforespørsler etter sine egne regler. Kontakter du support, behandles meldingen av din og utviklerens e-postleverandør. Utvikleren bruker opplysningene du velger å sende for å svare på henvendelsen. Unngå å sende fortrolige beregninger eller personopplysninger som ikke er nødvendige for spørsmålet.</p>
+
+            <h2>App Store og Google Play</h2>
+            <p>Appen lastes ned og oppdateres gjennom App Store eller Google Play. Apple og Google behandler opplysninger om nedlastinger og, hvis du har tillatt det i innstillingene på enheten, krasjrapporter og bruksstatistikk etter sine egne personvernregler. Utvikleren kan bare se dette som anonym, samlet statistikk.</p>
+
+            <h2>Dine rettigheter</h2>
+            <p>Utvikleren, Frode Halrynjo, er behandlingsansvarlig for personopplysninger i e-post til support. Behandlingsgrunnlaget er utviklerens berettigede interesse i å svare på henvendelsen. E-postene oppbevares bare så lenge det trengs for å svare på og følge opp henvendelsen. Du kan be om innsyn i, retting eller sletting av henvendelsene dine ved å kontakte utvikleren. Du har også rett til å klage til <a href="https://www.datatilsynet.no/">Datatilsynet</a>.</p>
 
             <h2>Kontakt og endringer</h2>
             <p>Kontakt Frode Halrynjo på <a href="mailto:frodehs@gmail.com">frodehs@gmail.com</a> ved spørsmål om appen eller personvern. Support: <a href="schaeffler.html#norsk/support">Schaeffler-siden</a>. Endringer i erklæringen publiseres på denne siden med oppdatert dato.</p>

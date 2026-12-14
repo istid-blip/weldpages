@@ -43,6 +43,14 @@
     return first === "norsk" ? "no" : first === "english" ? "en" : null;
   }
 
+  // «#norsk/support» velger språket og blar til seksjonen med id «support».
+  // Nettleseren gjør det ikke selv, siden ingen id heter «norsk/support».
+  function scrollToSectionFromAddress() {
+    const section = window.location.hash.slice(1).split("/")[1];
+    const target = section && document.getElementById(section);
+    if (target) requestAnimationFrame(() => target.scrollIntoView());
+  }
+
   function renderLanguage(language) {
     save("sprak", language);
     const norwegian = language === "no";
@@ -69,6 +77,7 @@
   window.addEventListener("hashchange", () => {
     const language = languageFromAddress();
     if (language) renderLanguage(language);
+    scrollToSectionFromAddress();
   });
   if (themeButton) {
     themeButton.addEventListener("click", () => {
@@ -89,4 +98,5 @@
   const theme = chosenTheme();
   renderTheme(theme ? theme === "mork" : systemDark.matches);
   document.querySelector(".controls").hidden = false;
+  scrollToSectionFromAddress();
 })();
